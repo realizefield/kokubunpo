@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国文法：①文節とは</title>
+<style>
+  :root {
+    --main: #1a5276;
+    --accent: #e74c3c;
+    --accent2: #f39c12;
+    --green: #1e8449;
+    --bg: #fafafa;
+    --card: #ffffff;
+    --border: #d5d8dc;
+    --text: #2c3e50;
+    --light: #eaf0fb;
+    --hint: #fef9e7;
+    --correct: #d5f5e3;
+    --wrong: #fadbd8;
+    --radius: 8px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.10);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  /* ヘッダー */
+  .top-nav {
+    background: var(--main);
+    color: #fff;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .top-nav a { color: #cde; text-decoration: none; }
+  .top-nav a:hover { text-decoration: underline; }
+  .nav-links { display: flex; gap: 10px; align-items: center; }
+  .timer-box {
+    background: rgba(255,255,255,0.15);
+    border-radius: 4px;
+    padding: 3px 10px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* メインコンテナ */
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 18px 14px 40px;
+  }
+  h1.page-title {
+    font-size: 20px;
+    color: var(--main);
+    border-left: 5px solid var(--main);
+    padding: 4px 12px;
+    margin-bottom: 18px;
+  }
+
+  /* セクション共通 */
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+    overflow: hidden;
+  }
+  .section-head {
+    background: var(--main);
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-head .sec-num {
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%;
+    width: 24px; height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .section-body { padding: 16px; }
+
+  /* 重要ボックス */
+  .important-box {
+    background: #fdf2e9;
+    border: 2px solid var(--accent2);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin: 10px 0;
+  }
+  .important-box .label {
+    font-weight: bold;
+    color: var(--accent2);
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+
+  /* ポイントボックス */
+  .point-box {
+    background: var(--light);
+    border-left: 4px solid var(--main);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 14px;
+  }
+  .point-box strong { color: var(--accent); }
+
+  /* ミスポイントボックス */
+  .miss-box {
+    background: #fef9e7;
+    border: 2px solid #f1c40f;
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin: 10px 0;
+  }
+  .miss-box .label {
+    font-weight: bold;
+    color: #b7950b;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  /* 例題 */
+  .example-sentence {
+    font-size: 16px;
+    letter-spacing: 0.05em;
+    margin: 8px 0 4px;
+  }
+  .bunsetsu-word {
+    display: inline-block;
+    background: #d6eaf8;
+    border-radius: 4px;
+    padding: 0 4px;
+    margin: 1px;
+    font-weight: bold;
+    color: var(--main);
+  }
+  .ne-mark {
+    color: var(--accent);
+    font-weight: bold;
+  }
+  ruby rt { font-size: 0.6em; color: #666; }
+
+  /* 表 */
+  table.info-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+  table.info-table th {
+    background: var(--main);
+    color: #fff;
+    padding: 6px 10px;
+    text-align: left;
+  }
+  table.info-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.info-table tr:nth-child(even) td { background: #f4f6f7; }
+
+  /* 穴埋め入力 */
+  .blank {
+    display: inline-block;
+    border-bottom: 2px solid var(--main);
+    min-width: 80px;
+    text-align: center;
+    padding: 1px 6px;
+    font-size: 15px;
+    color: var(--main);
+    font-weight: bold;
+    background: #eaf0fb;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+    user-select: none;
+  }
+  .blank:hover { background: #d0e8f8; }
+  .blank.revealed { background: var(--correct); color: var(--green); border-color: var(--green); }
+
+  /* 練習問題 */
+  .mondai-box {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .mondai-head {
+    background: #e8f6f3;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #1a5276;
+    border-bottom: 1px solid var(--border);
+  }
+  .mondai-body { padding: 12px 14px; }
+  .mondai-sentence {
+    font-size: 16px;
+    margin-bottom: 10px;
+    line-height: 2;
+  }
+
+  /* 記述入力欄 */
+  .answer-input {
+    display: inline-block;
+    border: 2px solid var(--main);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 15px;
+    width: 60px;
+    text-align: center;
+    outline: none;
+    font-family: inherit;
+    background: #fff;
+    transition: border-color 0.2s;
+  }
+  .answer-input:focus { border-color: var(--accent2); background: #fffde7; }
+  .answer-input.correct { background: var(--correct); border-color: var(--green); color: var(--green); }
+  .answer-input.wrong { background: var(--wrong); border-color: var(--accent); color: var(--accent); }
+
+  /* 選択肢ボタン */
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .choice-btn {
+    background: #eaf0fb;
+    border: 2px solid var(--main);
+    border-radius: 20px;
+    padding: 5px 18px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+    color: var(--main);
+    font-weight: bold;
+  }
+  .choice-btn:hover { background: var(--main); color: #fff; }
+  .choice-btn.selected-correct { background: var(--correct); border-color: var(--green); color: var(--green); }
+  .choice-btn.selected-wrong { background: var(--wrong); border-color: var(--accent); color: var(--accent); }
+  .choice-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  /* 区切りUI */
+  .sentence-mark {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0;
+    align-items: baseline;
+    font-size: 17px;
+    margin: 8px 0;
+    line-height: 2.2;
+  }
+  .char-unit {
+    display: inline-block;
+    position: relative;
+    padding: 2px 1px;
+  }
+  .divider {
+    display: inline-block;
+    width: 18px;
+    text-align: center;
+    cursor: pointer;
+    color: #bbb;
+    font-size: 20px;
+    font-weight: bold;
+    transition: color 0.15s;
+    user-select: none;
+    vertical-align: baseline;
+  }
+  .divider:hover { color: var(--accent2); }
+  .divider.active { color: var(--accent); }
+  .divider.correct-mark { color: var(--green); }
+
+  /* フィードバック */
+  .feedback {
+    margin-top: 10px;
+    padding: 8px 14px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--correct); color: var(--green); }
+  .feedback.ng { background: var(--wrong); color: var(--accent); }
+
+  /* ボタン群 */
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .btn {
+    padding: 10px 26px;
+    border-radius: 6px;
+    border: none;
+    font-size: 15px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.18s;
+    letter-spacing: 0.03em;
+  }
+  /* オレンジ：チャレンジ開始 */
+  .btn-start  { background: #e8820c; color: #fff; }
+  .btn-start:hover  { background: #c96e08; }
+  /* 緑：答え合わせ */
+  .btn-check  { background: #3aaa35; color: #fff; }
+  .btn-check:hover  { background: #2d8a29; }
+  /* グレー：お手本に戻す / やり直す */
+  .btn-reset  { background: #8e9eab; color: #fff; }
+  .btn-reset:hover  { background: #738290; }
+  /* 旧btn-primary → btn-startに統一（後方互換） */
+  .btn-primary { background: #e8820c; color: #fff; }
+  .btn-primary:hover { background: #c96e08; }
+  /* ヒント */
+  .btn-hint { background: var(--hint); color: #7d6608; border: 1px solid var(--accent2); border-radius: 6px; }
+  .btn-hint:hover { background: #fdebd0; }
+
+  /* 解説エリア */
+  .kaisetsu {
+    background: #f9f9f9;
+    border-top: 2px dashed var(--accent2);
+    padding: 12px 14px;
+    font-size: 14px;
+    display: none;
+  }
+  .kaisetsu.show { display: block; }
+  .kaisetsu .ans-label { font-weight: bold; color: var(--main); margin-bottom: 4px; }
+
+  /* スコア表示 */
+  .score-board {
+    background: var(--main);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 16px;
+    text-align: center;
+    margin-top: 20px;
+    display: none;
+  }
+  .score-board.show { display: block; }
+  .score-num { font-size: 36px; font-weight: bold; }
+
+  /* 復習ボタン */
+  .review-btn {
+    background: #fff;
+    border: 2px solid var(--accent2);
+    color: var(--accent2);
+    border-radius: 24px;
+    padding: 8px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    margin-top: 10px;
+    transition: all 0.2s;
+  }
+  .review-btn:hover { background: var(--accent2); color: #fff; }
+  .review-btn.added { background: var(--accent2); color: #fff; }
+
+  /* フッター */
+  .footer-nav {
+    background: #eaf0fb;
+    border-top: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 30px;
+  }
+  .footer-nav a {
+    color: var(--main);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 6px 14px;
+    border: 2px solid var(--main);
+    border-radius: 20px;
+    transition: all 0.2s;
+  }
+  .footer-nav a:hover { background: var(--main); color: #fff; }
+
+  /* チャレンジ開始前オーバーレイ */
+  .challenge-overlay {
+    background: rgba(250,250,250,0.95);
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    text-align: center;
+    padding: 24px;
+    margin-top: 10px;
+  }
+  .challenge-overlay p { color: #888; margin-bottom: 14px; }
+
+  /* アニメーション */
+  @keyframes pop { 0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)} }
+  .pop { animation: pop 0.3s ease; }
+
+  /* レスポンシブ */
+  @media (max-width: 500px) {
+    .sentence-mark { font-size: 15px; }
+    .mondai-sentence { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="nav-links">
+    <span>◀ 前へ</span>
+    <a href="#">📋 目次</a>
+    <a href="#">② 文節の数 ▶</a>
+  </div>
+  <div class="timer-box">TIME: <span id="timer">00:00.0</span></div>
+</nav>
+
+<div class="container">
+  <h1 class="page-title">📝 国文法　①　文節とは</h1>
+
+  <!-- ===== 1. 重要 ===== -->
+  <div class="section">
+    <div class="section-head"><span class="sec-num">1</span> 文節の区切り方　―　重要ルール</div>
+    <div class="section-body">
+      <div class="important-box">
+        <div class="label">【重要】</div>
+        <p>文節とは、<strong>意味を壊さない程度に途中で切った文中の一区切り</strong>です。</p>
+        <p style="margin-top:8px;">文節の区切り方は、<strong>途中でネやヨを入れて不自然でないように切ります。</strong></p>
+      </div>
+      <div class="point-box">
+        ●「ネ」や「ヨ」を入れてみて、<strong>自然なところ</strong>が文節の区切り目です。<br>
+        ●「ネ」「ヨ」を入れて不自然なら、そこでは切れません。
+      </div>
+      <p style="margin-top:12px; font-size:14px;">例　「<strong>砂をきれいにはいていく</strong>」という文を文節に区切ると：</p>
+      <div style="margin:10px 0; font-size:16px; line-height:2.4;">
+        <span class="bunsetsu-word">砂を</span><span class="ne-mark">ネ、</span>
+        <span class="bunsetsu-word">きれいに</span><span class="ne-mark">ネ、</span>
+        <span class="bunsetsu-word">はいて</span><span class="ne-mark">ネ、</span>
+        <span class="bunsetsu-word">いく</span>
+        <span style="font-size:14px; color:#555; margin-left:8px;">→ 4文節</span>
+      </div>
+      <p style="font-size:13px; color:#555;">※「砂を<span class="ne-mark">ネ</span>きれいに<span class="ne-mark">ネ</span>」と自然に言えるので、ここで区切れます。</p>
+    </div>
+  </div>
+
+  <!-- ===== 2. 例題 ===== -->
+  <div class="section">
+    <div class="section-head"><span class="sec-num">2</span> 例題　―　文節の数を確認しよう</div>
+    <div class="section-body">
+      <p style="font-size:14px; margin-bottom:10px;">次の文の文節の数を答えなさい。（クリックすると答えが見えます）</p>
+
+      <div class="mondai-box">
+        <div class="mondai-head">例題 (1)　<span style="font-size:13px; font-weight:normal; color:#555">和歌山県</span></div>
+        <div class="mondai-body">
+          <div class="mondai-sentence">砂を<span id="ex1-ne" style="display:none"><span class="ne-mark">ネ、</span></span>きれいに<span id="ex1-ne2" style="display:none"><span class="ne-mark">ネ、</span></span>はいて<span id="ex1-ne3" style="display:none"><span class="ne-mark">ネ、</span></span>いく</div>
+          <div style="margin-top:8px; font-size:15px;">
+            文節の数：<span class="blank" id="ex1-blank" onclick="revealBlank('ex1-blank','ex1-ans','ex1-ne','ex1-ne2','ex1-ne3')">　　　</span>
+            <span id="ex1-ans" style="display:none; font-size:13px; color:var(--green); margin-left:8px;">✔ 4文節（砂を／きれいに／はいて／いく）</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mondai-box">
+        <div class="mondai-head">例題 (2)</div>
+        <div class="mondai-body">
+          <div class="mondai-sentence">着物は<span id="ex2-ne" style="display:none"><span class="ne-mark">ネ、</span></span>いつ<span id="ex2-ne2" style="display:none"><span class="ne-mark">ネ、</span></span>作られた<span id="ex2-ne3" style="display:none"><span class="ne-mark">ネ、</span></span>物だろう</div>
+          <div style="margin-top:8px; font-size:15px;">
+            文節の数：<span class="blank" id="ex2-blank" onclick="revealBlank('ex2-blank','ex2-ans','ex2-ne','ex2-ne2','ex2-ne3')">　　　</span>
+            <span id="ex2-ans" style="display:none; font-size:13px; color:var(--green); margin-left:8px;">✔ 4文節（着物は／いつ／作られた／物だろう）</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 3. ミスポイント ===== -->
+  <div class="section">
+    <div class="section-head"><span class="sec-num">3</span> ミスポイント　―　補助動詞の文節</div>
+    <div class="section-body">
+      <div class="miss-box">
+        <div class="label">⚠ ミスポイント</div>
+        <p style="font-size:14px;">「<strong>行ってみる</strong>」「<strong>やってみる</strong>」「<strong>書いていく</strong>」は全部 <strong>２文節</strong>です！</p>
+        <p style="font-size:14px; margin-top:6px;">
+          「行って<span class="ne-mark">ネ</span>みる」→ 自然 ✔ →「行って」と「みる」で <strong>２文節</strong>
+        </p>
+        <p style="font-size:14px; margin-top:6px; color:#666;">
+          ※「みる」はもともと「見る」の意味ですが、「行ってみる」の「みる」は
+          <strong>補助動詞</strong>（試みる意味）です。<br>
+          上の「行って」につく「みる」の意味を補えているので、１文節にはなりません。
+        </p>
+      </div>
+      <div style="margin-top:10px; font-size:14px;">
+        「行ってみる」と「やってみる」の２文節を確認してみましょう：
+        <div style="margin-top:8px; font-size:15px; line-height:2.4;">
+          <span class="bunsetsu-word">行って</span><span class="ne-mark">ネ、</span>
+          <span class="bunsetsu-word">みる</span>
+          <span style="margin:0 16px; color:#bbb;">|</span>
+          <span class="bunsetsu-word">やって</span><span class="ne-mark">ネ、</span>
+          <span class="bunsetsu-word">みる</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 4. 練習問題 ===== -->
+  <div class="section">
+    <div class="section-head"><span class="sec-num">4</span> 練習問題</div>
+    <div class="section-body">
+
+      <div id="challenge-overlay" class="challenge-overlay">
+        <p>「チャレンジ開始」をクリックして練習を始めましょう。</p>
+        <button class="btn btn-start" onclick="startChallenge()">チャレンジ開始！</button>
+      </div>
+
+      <div id="exercises" style="display:none;">
+
+        <!-- Q1 -->
+        <div class="mondai-box" id="q1">
+          <div class="mondai-head">問１　次の文を文節にわけるといくつの文節になりますか。<span style="font-size:12px; color:#666;">〈滋賀県〉</span></div>
+          <div class="mondai-body">
+            <div class="mondai-sentence">庭の<span id="q1d1" class="divider" title="ここで区切る？" onclick="toggleDivider(this,1)">|</span>草花の<span id="q1d2" class="divider" onclick="toggleDivider(this,1)">|</span>水やりを<span id="q1d3" class="divider" onclick="toggleDivider(this,1)">|</span>忘れた<span id="q1d4" class="divider" onclick="toggleDivider(this,1)">|</span>からだ</div>
+            <p style="font-size:13px; color:#888; margin:6px 0 10px;">↑「|」をクリックして文節の区切り目を選んでください</p>
+            <div style="font-size:15px; margin-top:4px;">
+              文節の数：<input class="answer-input" type="number" id="q1-ans" min="1" max="9" placeholder="？">　文節
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-check" onclick="checkQ1()">答え合わせ</button>
+              <button class="btn btn-reset" onclick="resetQ1()">お手本に戻す</button>
+              <button class="btn btn-hint" onclick="toggleHint('q1-hint')">💡 ヒント</button>
+            </div>
+            <div id="q1-hint" class="point-box" style="display:none; margin-top:8px;">
+              「ネ」を入れて区切ってみよう：<br>
+              庭の<span class="ne-mark">ネ</span>、草花の<span class="ne-mark">ネ</span>、水やりを<span class="ne-mark">ネ</span>、忘れた<span class="ne-mark">ネ</span>、からだ
+            </div>
+            <div id="q1-feedback" class="feedback"></div>
+            <div id="q1-kaisetsu" class="kaisetsu">
+              <div class="ans-label">【答え】　4文節</div>
+              <p>庭の／草花の／水やりを／忘れた からだ<br>
+              ※「忘れたからだ」は「忘れた<span class="ne-mark">ネ</span>からだ」と自然に言えるので2文節になります。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="mondai-box" id="q2">
+          <div class="mondai-head">問２　次の文を文節にわけるといくつになりますか。<span style="font-size:12px; color:#666;">〈大分県〉</span></div>
+          <div class="mondai-body">
+            <div class="mondai-sentence">よい　結果が　出てから　書くのなら　気も　楽だろうが</div>
+            <div style="font-size:15px; margin-top:8px;">
+              文節の数：<input class="answer-input" type="number" id="q2-ans" min="1" max="9" placeholder="？">　文節
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-check" onclick="checkQ2()">答え合わせ</button>
+              <button class="btn btn-reset" onclick="resetQ(2)">お手本に戻す</button>
+              <button class="btn btn-hint" onclick="toggleHint('q2-hint')">💡 ヒント</button>
+            </div>
+            <div id="q2-hint" class="point-box" style="display:none; margin-top:8px;">
+              空白は文節の区切りとは限りません。「ネ」でもう一度確認してみよう。<br>
+              よい<span class="ne-mark">ネ</span>結果が<span class="ne-mark">ネ</span>出てから<span class="ne-mark">ネ</span>書くのなら<span class="ne-mark">ネ</span>気も<span class="ne-mark">ネ</span>楽だろうが
+            </div>
+            <div id="q2-feedback" class="feedback"></div>
+            <div id="q2-kaisetsu" class="kaisetsu">
+              <div class="ans-label">【答え】　6文節</div>
+              <p>よい／結果が／出てから／書くのなら／気も／楽だろうが</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="mondai-box" id="q3">
+          <div class="mondai-head">問３　次の文を文節にわけるといくつになりますか。<span style="font-size:12px; color:#666;">〈大分県〉</span></div>
+          <div class="mondai-body">
+            <div class="mondai-sentence">生涯を　貫く　一つの　資質と　なるだろう</div>
+            <div style="font-size:15px; margin-top:8px;">
+              文節の数：<input class="answer-input" type="number" id="q3-ans" min="1" max="9" placeholder="？">　文節
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-check" onclick="checkQ3()">答え合わせ</button>
+              <button class="btn btn-reset" onclick="resetQ(3)">お手本に戻す</button>
+              <button class="btn btn-hint" onclick="toggleHint('q3-hint')">💡 ヒント</button>
+            </div>
+            <div id="q3-hint" class="point-box" style="display:none; margin-top:8px;">
+              生涯を<span class="ne-mark">ネ</span>貫く<span class="ne-mark">ネ</span>一つの<span class="ne-mark">ネ</span>資質と<span class="ne-mark">ネ</span>なるだろう
+            </div>
+            <div id="q3-feedback" class="feedback"></div>
+            <div id="q3-kaisetsu" class="kaisetsu">
+              <div class="ans-label">【答え】　5文節</div>
+              <p>生涯を／貫く／一つの／資質と／なるだろう</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="mondai-box" id="q4">
+          <div class="mondai-head">問４　次の文を文節にわけるといくつになりますか。<span style="font-size:12px; color:#666;">〈石川県〉</span></div>
+          <div class="mondai-body">
+            <div class="mondai-sentence">次の文を文節に分けるといくつの文節になりますか。</div>
+            <div class="mondai-sentence" style="background:#eaf0fb; padding:8px 12px; border-radius:6px; margin-top:6px;">
+              「着物はいつ作られた物だろう」
+            </div>
+            <div class="choices" id="q4-choices">
+              <button class="choice-btn" onclick="checkChoice(this, 4, 3)">3文節</button>
+              <button class="choice-btn" onclick="checkChoice(this, 4, 4)">4文節</button>
+              <button class="choice-btn" onclick="checkChoice(this, 4, 5)">5文節</button>
+              <button class="choice-btn" onclick="checkChoice(this, 4, 6)">6文節</button>
+            </div>
+            <div id="q4-feedback" class="feedback"></div>
+            <div id="q4-kaisetsu" class="kaisetsu">
+              <div class="ans-label">【答え】　4文節</div>
+              <p>着物は／いつ／作られた／物だろう</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="mondai-box" id="q5">
+          <div class="mondai-head">問５　次の文を文節に分けると、いくつの文節になりますか。</div>
+          <div class="mondai-body">
+            <div class="mondai-sentence" style="background:#eaf0fb; padding:8px 12px; border-radius:6px;">
+              「書くのならには分けません、気も、のならだけでは意味が」
+            </div>
+            <p style="font-size:13px; color:#999; margin:6px 0;">(難問) 下の文で答えなさい</p>
+            <div class="mondai-sentence">通じないので書くのなら</div>
+            <div class="choices" id="q5-choices">
+              <button class="choice-btn" onclick="checkChoice(this, 5, 2)">2文節</button>
+              <button class="choice-btn" onclick="checkChoice(this, 5, 3)">3文節</button>
+              <button class="choice-btn" onclick="checkChoice(this, 5, 4)">4文節</button>
+              <button class="choice-btn" onclick="checkChoice(this, 5, 5)">5文節</button>
+            </div>
+            <div id="q5-feedback" class="feedback"></div>
+            <div id="q5-kaisetsu" class="kaisetsu">
+              <div class="ans-label">【答え】　3文節</div>
+              <p>通じない／ので／書くのなら<br>
+              ※「書く<span class="ne-mark">ネ</span>のなら」は不自然 → 「書くのなら」で１文節</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- スコア -->
+        <div id="score-board" class="score-board">
+          <div>🎉 練習完了！</div>
+          <div class="score-num" id="score-num">0 / 5</div>
+          <div style="font-size:14px; margin-top:4px;">問正解</div>
+          <button class="btn btn-reset" style="margin-top:12px;" onclick="resetAll()">もう一度チャレンジ</button>
+        </div>
+
+      </div><!-- /exercises -->
+    </div>
+  </div>
+
+  <!-- 復習リストボタン -->
+  <div style="text-align:center; margin-top:10px;">
+    <button class="review-btn" id="review-btn" onclick="toggleReview()">☆ 復習リストに追加</button>
+  </div>
+
+  <div class="footer-nav">
+    <span>◀ 前へ</span>
+    <a href="#">📋 目次</a>
+    <a href="#">② 文節の数 ▶</a>
+  </div>
+</div>
+
+<script>
+// ===== タイマー =====
+let timerRunning = false;
+let timerStart = null;
+let timerEl = document.getElementById('timer');
+let timerInterval = null;
+
+function startTimer() {
+  if (timerRunning) return;
+  timerRunning = true;
+  timerStart = Date.now();
+  timerInterval = setInterval(() => {
+    let elapsed = Date.now() - timerStart;
+    let ms = Math.floor((elapsed % 1000) / 100);
+    let s = Math.floor(elapsed / 1000) % 60;
+    let m = Math.floor(elapsed / 60000);
+    timerEl.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0') + '.' + ms;
+  }, 100);
+}
+
+// ===== 例題：穴埋めクリック =====
+function revealBlank(blankId, ansId, ...neIds) {
+  let blank = document.getElementById(blankId);
+  if (blank.classList.contains('revealed')) return;
+  blank.classList.add('revealed', 'pop');
+  blank.textContent = '4文節';
+  document.getElementById(ansId).style.display = 'inline';
+  neIds.forEach(id => {
+    let el = document.getElementById(id);
+    if (el) el.style.display = 'inline';
+  });
+}
+
+// ===== チャレンジ開始 =====
+let scores = { q1:null, q2:null, q3:null, q4:null, q5:null };
+
+function startChallenge() {
+  document.getElementById('challenge-overlay').style.display = 'none';
+  document.getElementById('exercises').style.display = 'block';
+  startTimer();
+}
+
+// ===== 区切りUI =====
+function toggleDivider(el, q) {
+  el.classList.toggle('active');
+}
+
+// ===== Q1 答え合わせ =====
+function checkQ1() {
+  let ans = parseInt(document.getElementById('q1-ans').value);
+  let correct = 4;
+  let fb = document.getElementById('q1-feedback');
+  let ks = document.getElementById('q1-kaisetsu');
+  let inp = document.getElementById('q1-ans');
+  // 区切りの正解チェック
+  let divCorrect = [false,true,true,true,false]; // d1=庭の| d2=草花の| d3=水やりを| d4=忘れた|
+  let divIds = ['q1d1','q1d2','q1d3','q1d4'];
+  divIds.forEach((id,i) => {
+    let el = document.getElementById(id);
+    if (el.classList.contains('active')) {
+      el.classList.add(divCorrect[i] ? 'correct-mark' : '');
+    }
+  });
+  if (ans === correct) {
+    inp.classList.add('correct'); inp.classList.remove('wrong');
+    fb.className = 'feedback show ok';
+    fb.textContent = '✔ 正解！　' + correct + '文節です。';
+    scores.q1 = true;
+  } else {
+    inp.classList.add('wrong'); inp.classList.remove('correct');
+    fb.className = 'feedback show ng';
+    fb.textContent = '✗ もう一度考えてみよう。「ネ」を入れて数えてみてください。';
+    scores.q1 = false;
+  }
+  ks.classList.add('show');
+  updateScore();
+}
+
+function checkQ2() {
+  let ans = parseInt(document.getElementById('q2-ans').value);
+  let correct = 6;
+  let fb = document.getElementById('q2-feedback');
+  let ks = document.getElementById('q2-kaisetsu');
+  let inp = document.getElementById('q2-ans');
+  if (ans === correct) {
+    inp.classList.add('correct'); inp.classList.remove('wrong');
+    fb.className = 'feedback show ok';
+    fb.textContent = '✔ 正解！　' + correct + '文節です。';
+    scores.q2 = true;
+  } else {
+    inp.classList.add('wrong'); inp.classList.remove('correct');
+    fb.className = 'feedback show ng';
+    fb.textContent = '✗ 惜しい！「ネ」を丁寧に数えてみよう。';
+    scores.q2 = false;
+  }
+  ks.classList.add('show');
+  updateScore();
+}
+
+function checkQ3() {
+  let ans = parseInt(document.getElementById('q3-ans').value);
+  let correct = 5;
+  let fb = document.getElementById('q3-feedback');
+  let ks = document.getElementById('q3-kaisetsu');
+  let inp = document.getElementById('q3-ans');
+  if (ans === correct) {
+    inp.classList.add('correct'); inp.classList.remove('wrong');
+    fb.className = 'feedback show ok';
+    fb.textContent = '✔ 正解！　' + correct + '文節です。';
+    scores.q3 = true;
+  } else {
+    inp.classList.add('wrong'); inp.classList.remove('correct');
+    fb.className = 'feedback show ng';
+    fb.textContent = '✗ もう一度！「ネ」を入れながらゆっくり数えよう。';
+    scores.q3 = false;
+  }
+  ks.classList.add('show');
+  updateScore();
+}
+
+// ===== 選択肢問題 =====
+function checkChoice(btn, qNum, selected) {
+  let correctMap = { 4: 4, 5: 3 };
+  let correct = correctMap[qNum];
+  let choices = btn.parentElement.querySelectorAll('.choice-btn');
+  choices.forEach(b => b.disabled = true);
+  let fb = document.getElementById('q' + qNum + '-feedback');
+  let ks = document.getElementById('q' + qNum + '-kaisetsu');
+  if (selected === correct) {
+    btn.classList.add('selected-correct');
+    fb.className = 'feedback show ok';
+    fb.textContent = '✔ 正解！　' + correct + '文節です。';
+    scores['q'+qNum] = true;
+  } else {
+    btn.classList.add('selected-wrong');
+    // 正解ボタンを光らせる
+    choices.forEach(b => {
+      let val = parseInt(b.textContent);
+      if (val === correct) b.classList.add('selected-correct');
+    });
+    fb.className = 'feedback show ng';
+    fb.textContent = '✗ 残念！　答えは ' + correct + '文節です。解説を確認しよう。';
+    scores['q'+qNum] = false;
+  }
+  ks.classList.add('show');
+  updateScore();
+}
+
+// ===== スコア =====
+function updateScore() {
+  let answered = Object.values(scores).filter(v => v !== null).length;
+  let correct = Object.values(scores).filter(v => v === true).length;
+  if (answered === 5) {
+    document.getElementById('score-board').classList.add('show');
+    document.getElementById('score-num').textContent = correct + ' / 5';
+    if (timerInterval) clearInterval(timerInterval);
+  }
+}
+
+// ===== リセット =====
+function resetQ1() {
+  let inp = document.getElementById('q1-ans');
+  inp.value = ''; inp.classList.remove('correct','wrong');
+  document.getElementById('q1-feedback').className = 'feedback';
+  document.getElementById('q1-kaisetsu').classList.remove('show');
+  document.getElementById('q1-hint').style.display = 'none';
+  ['q1d1','q1d2','q1d3','q1d4'].forEach(id => {
+    let el = document.getElementById(id);
+    el.classList.remove('active','correct-mark');
+  });
+  scores.q1 = null;
+  updateScore();
+}
+
+function resetQ(n) {
+  let inp = document.getElementById('q'+n+'-ans');
+  inp.value = ''; inp.classList.remove('correct','wrong');
+  document.getElementById('q'+n+'-feedback').className = 'feedback';
+  document.getElementById('q'+n+'-kaisetsu').classList.remove('show');
+  document.getElementById('q'+n+'-hint').style.display = 'none';
+  scores['q'+n] = null;
+}
+
+function resetAll() {
+  document.getElementById('challenge-overlay').style.display = 'block';
+  document.getElementById('exercises').style.display = 'none';
+  document.getElementById('score-board').classList.remove('show');
+  scores = { q1:null, q2:null, q3:null, q4:null, q5:null };
+  resetQ1();
+  [2,3].forEach(n => resetQ(n));
+  [4,5].forEach(n => {
+    let choices = document.querySelectorAll('#q'+n+'-choices .choice-btn');
+    choices.forEach(b => {
+      b.disabled = false;
+      b.classList.remove('selected-correct','selected-wrong');
+    });
+    document.getElementById('q'+n+'-feedback').className = 'feedback';
+    document.getElementById('q'+n+'-kaisetsu').classList.remove('show');
+    scores['q'+n] = null;
+  });
+  timerRunning = false;
+  timerEl.textContent = '00:00.0';
+  if (timerInterval) clearInterval(timerInterval);
+}
+
+// ===== ヒント =====
+function toggleHint(id) {
+  let el = document.getElementById(id);
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+// ===== 復習リスト =====
+function toggleReview() {
+  let btn = document.getElementById('review-btn');
+  if (btn.classList.contains('added')) {
+    btn.classList.remove('added');
+    btn.textContent = '☆ 復習リストに追加';
+    try { localStorage.removeItem('review_kokubunpo1'); } catch(e){}
+  } else {
+    btn.classList.add('added');
+    btn.textContent = '★ 復習リストに登録済み';
+    try { localStorage.setItem('review_kokubunpo1', '1'); } catch(e){}
+  }
+}
+// ページ読込時に復習フラグ確認
+try {
+  if (localStorage.getItem('review_kokubunpo1')) {
+    let btn = document.getElementById('review-btn');
+    btn.classList.add('added');
+    btn.textContent = '★ 復習リストに登録済み';
+  }
+} catch(e) {}
+</script>
+</body>
+</html>

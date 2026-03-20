@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国文法：②文節のつながり</title>
+<style>
+  :root {
+    --main: #1a5276;
+    --accent: #e74c3c;
+    --accent2: #f39c12;
+    --green: #1e8449;
+    --bg: #fafafa;
+    --card: #ffffff;
+    --border: #d5d8dc;
+    --text: #2c3e50;
+    --light: #eaf0fb;
+    --hint: #fef9e7;
+    --correct: #d5f5e3;
+    --wrong: #fadbd8;
+    --radius: 8px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.10);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ナビ */
+  .top-nav {
+    background: var(--main);
+    color: #fff;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .top-nav a { color: #cde; text-decoration: none; }
+  .top-nav a:hover { text-decoration: underline; }
+  .nav-links { display: flex; gap: 10px; align-items: center; }
+  .timer-box {
+    background: rgba(255,255,255,0.15);
+    border-radius: 4px;
+    padding: 3px 10px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 18px 14px 40px;
+  }
+  h1.page-title {
+    font-size: 20px;
+    color: var(--main);
+    border-left: 5px solid var(--main);
+    padding: 4px 12px;
+    margin-bottom: 18px;
+  }
+
+  /* セクション */
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+    overflow: hidden;
+  }
+  .section-head {
+    background: var(--main);
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-head .sec-num {
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%;
+    width: 24px; height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .section-body { padding: 16px; }
+
+  /* パターン図 */
+  .pattern-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 12px;
+  }
+  @media(max-width:560px){ .pattern-grid { grid-template-columns: 1fr; } }
+
+  .pattern-card {
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .pattern-card-head {
+    font-weight: bold;
+    font-size: 14px;
+    padding: 6px 12px;
+    color: #fff;
+  }
+  .pattern-card-head.shugojutsugo { background: #1a5276; }
+  .pattern-card-head.renyou       { background: #117a65; }
+  .pattern-card-head.rentai       { background: #6c3483; }
+  .pattern-card-head.heretsu      { background: #784212; }
+  .pattern-card-head.hojo         { background: #922b21; }
+
+  .pattern-card-body { padding: 10px 12px; font-size: 14px; }
+
+  /* 矢印図 */
+  .arrow-diagram {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin: 8px 0 4px;
+    font-size: 15px;
+  }
+  .box-bunsetsu {
+    background: var(--light);
+    border: 2px solid var(--main);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-weight: bold;
+    color: var(--main);
+    white-space: nowrap;
+  }
+  .box-bunsetsu.green { background: #d5f5e3; border-color: var(--green); color: var(--green); }
+  .box-bunsetsu.purple { background: #f5eef8; border-color: #8e44ad; color: #6c3483; }
+  .box-bunsetsu.orange { background: #fef9e7; border-color: #d4ac0d; color: #784212; }
+  .box-bunsetsu.red { background: #fadbd8; border-color: var(--accent); color: var(--accent); }
+  .arrow { color: #888; font-size: 18px; }
+  .rel-label {
+    font-size: 12px;
+    color: #fff;
+    background: var(--main);
+    border-radius: 10px;
+    padding: 1px 8px;
+    margin-left: 4px;
+  }
+
+  /* ポイント */
+  .point-box {
+    background: var(--light);
+    border-left: 4px solid var(--main);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 14px;
+  }
+  .point-box strong { color: var(--accent); }
+  .important-box {
+    background: #fdf2e9;
+    border: 2px solid var(--accent2);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin: 10px 0;
+  }
+  .important-box .label { font-weight: bold; color: var(--accent2); font-size: 13px; margin-bottom:4px; }
+  .miss-box {
+    background: #fef9e7;
+    border: 2px solid #f1c40f;
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin: 10px 0;
+  }
+  .miss-box .label { font-weight: bold; color: #b7950b; font-size: 14px; margin-bottom:6px; }
+
+  /* 例題 */
+  .rei-box {
+    border: 2px solid var(--main);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 10px 0;
+  }
+  .rei-head {
+    background: #d6eaf8;
+    color: var(--main);
+    font-weight: bold;
+    font-size: 14px;
+    padding: 6px 12px;
+  }
+  .rei-body { padding: 12px; font-size: 14px; }
+
+  /* 文節ブロック */
+  .bunsetsu-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 16px;
+    margin: 8px 0;
+  }
+  .b-word {
+    background: #d6eaf8;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-weight: bold;
+    color: var(--main);
+  }
+  .b-slash { color: #bbb; font-weight: bold; }
+  .b-ne { color: var(--accent); font-weight: bold; font-size: 13px; }
+
+  /* 練習問題 */
+  .mondai-box {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .mondai-head {
+    background: #e8f6f3;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #1a5276;
+    border-bottom: 1px solid var(--border);
+  }
+  .mondai-body { padding: 12px 14px; }
+  .mondai-sentence {
+    font-size: 16px;
+    margin-bottom: 10px;
+    line-height: 2;
+    background: #f4f6f7;
+    padding: 8px 12px;
+    border-radius: 6px;
+  }
+
+  /* 選択肢 */
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .choice-btn {
+    background: #eaf0fb;
+    border: 2px solid var(--main);
+    border-radius: 20px;
+    padding: 5px 18px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+    color: var(--main);
+    font-weight: bold;
+  }
+  .choice-btn:hover { background: var(--main); color: #fff; }
+  .choice-btn.selected-correct { background: var(--correct); border-color: var(--green); color: var(--green); }
+  .choice-btn.selected-wrong   { background: var(--wrong);   border-color: var(--accent); color: var(--accent); }
+  .choice-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  /* 入力欄 */
+  .answer-input {
+    border: 2px solid var(--main);
+    border-radius: 4px;
+    padding: 3px 10px;
+    font-size: 15px;
+    width: 120px;
+    outline: none;
+    font-family: inherit;
+    transition: border-color 0.2s;
+  }
+  .answer-input:focus { border-color: var(--accent2); background: #fffde7; }
+  .answer-input.correct { background: var(--correct); border-color: var(--green); }
+  .answer-input.wrong   { background: var(--wrong);   border-color: var(--accent); }
+
+  /* 番号選択 */
+  .num-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .num-btn {
+    background: #fff;
+    border: 2px solid var(--main);
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--main);
+    font-weight: bold;
+    transition: all 0.2s;
+  }
+  .num-btn:hover { background: var(--main); color: #fff; }
+  .num-btn.selected-correct { background: var(--correct); border-color: var(--green); color: var(--green); }
+  .num-btn.selected-wrong   { background: var(--wrong);   border-color: var(--accent); color: var(--accent); }
+  .num-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  /* フィードバック */
+  .feedback { margin-top:10px; padding:8px 14px; border-radius:var(--radius); font-size:14px; display:none; }
+  .feedback.show { display: block; }
+  .feedback.ok  { background: var(--correct); color: var(--green); }
+  .feedback.ng  { background: var(--wrong);   color: var(--accent); }
+
+  /* 解説 */
+  .kaisetsu {
+    background: #f9f9f9;
+    border-top: 2px dashed var(--accent2);
+    padding: 12px 14px;
+    font-size: 14px;
+    display: none;
+  }
+  .kaisetsu.show { display: block; }
+  .kaisetsu .ans-label { font-weight: bold; color: var(--main); margin-bottom: 4px; }
+
+  /* ボタン */
+  .btn-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .btn { padding:9px 22px; border-radius:24px; border:none; font-size:14px; font-family:inherit; font-weight:bold; cursor:pointer; transition:all 0.2s; }
+  .btn-primary { background: var(--main); color: #fff; }
+  .btn-primary:hover { background: #154360; }
+  .btn-start  { background: #e8820c; color: #fff; }
+  .btn-start:hover  { background: #c96e08; }
+  .btn-check  { background: #3aaa35; color: #fff; }
+  .btn-check:hover  { background: #2d8a29; }
+  .btn-reset  { background: #8e9eab; color: #fff; }
+  .btn-reset:hover  { background: #738290; }
+  .btn-hint  { background: var(--hint); color: #7d6608; border:1px solid var(--accent2); }
+  .btn-hint:hover { background: #fdebd0; }
+
+  /* チャレンジオーバーレイ */
+  .challenge-overlay {
+    background: rgba(250,250,250,0.97);
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    text-align: center;
+    padding: 24px;
+    margin-top: 10px;
+  }
+  .challenge-overlay p { color: #888; margin-bottom: 14px; }
+
+  /* スコア */
+  .score-board { background: var(--main); color:#fff; border-radius:var(--radius); padding:16px; text-align:center; margin-top:20px; display:none; }
+  .score-board.show { display: block; }
+  .score-num { font-size: 36px; font-weight: bold; }
+
+  /* 復習ボタン */
+  .review-btn { background:#fff; border:2px solid var(--accent2); color:var(--accent2); border-radius:24px; padding:8px 20px; font-size:14px; font-weight:bold; cursor:pointer; font-family:inherit; margin-top:10px; transition:all 0.2s; }
+  .review-btn:hover { background:var(--accent2); color:#fff; }
+  .review-btn.added { background:var(--accent2); color:#fff; }
+
+  /* フッター */
+  .footer-nav { background:#eaf0fb; border-top:1px solid var(--border); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:30px; }
+  .footer-nav a { color:var(--main); text-decoration:none; font-size:14px; font-weight:bold; padding:6px 14px; border:2px solid var(--main); border-radius:20px; transition:all 0.2s; }
+  .footer-nav a:hover { background:var(--main); color:#fff; }
+
+  /* 関係ラベルバッジ */
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 10px;
+    padding: 2px 10px;
+    color: #fff;
+    vertical-align: middle;
+  }
+  .badge-blue   { background: #1a5276; }
+  .badge-green  { background: #117a65; }
+  .badge-purple { background: #6c3483; }
+  .badge-brown  { background: #784212; }
+  .badge-red    { background: #922b21; }
+
+  /* アニメ */
+  @keyframes pop { 0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)} }
+  .pop { animation: pop 0.3s ease; }
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="nav-links">
+    <a href="kokubunpo1.html">◀ ① 文節とは</a>
+    <a href="#">📋 目次</a>
+    <a href="#">③ 文の成分 ▶</a>
+  </div>
+  <div class="timer-box">TIME: <span id="timer">00:00.0</span></div>
+</nav>
+
+<div class="container">
+  <h1 class="page-title">📝 国文法　②　文節のつながり</h1>
+
+  <!-- ===== 1. 5つのパターン ===== -->
+  <div class="section">
+    <div class="section-head"><span class="sec-num">1</span> 文節と文節のつながり ― 5つのパターン</div>
+    <div class="section-body">
+      <p style="font-size:14px; margin-bottom:10px;">文節どうしのつながりには、次のようなパターンがあります。</p>
+
+      <div class="pattern-grid">
+        <!-- 主語・述語 -->
+        <div class="pattern-card">
+          <div class="pattern-card-head shugojutsugo">① 主語と述語　の関係</div>
+          <div class="pattern-card-body">
+            <div class="arrow-diagram">
+              <span class="box-bunsetsu">犬が</span>
+              <span class="arrow">→</span>
+              <span class="box-bunsetsu green">歩く</span>
+            </div>
+            <p style="font-size:13px; color:#555; margin-top:4px;">「<strong>何が（は）</strong>」＝主語　⟷　「<strong>どうする／どんなだ</strong>」＝述語</p>
+          </div>
+        </div>
+
+        <!-- 連用修飾 -->
+        <div class="pattern-card">
+          <div class="pattern-card-head renyou">② 連用　の関係</div>
+          <div class="pattern-card-body">
+            <div class="arrow-diagram">
+              <span class="box-bunsetsu green">夏　ぎりぎりで</span>
+              <span class="arrow">↓修飾</span>
+              <span class="box-bunsetsu green">通った</span>
+            </div>
+            <p style="font-size:13px; color:#555; margin-top:4px;">用言（動詞・形容詞・形容動詞）を修飾する。<br>「いつ・どこで・どのように」に当たる文節。</p>
+          </div>
+        </div>
+
+        <!-- 連体修飾 -->
+        <div class="pattern-card">
+          <div class="pattern-card-head rentai">③ 連体　の関係</div>
+          <div class="pattern-card-body">
+            <div class="arrow-diagram">
+              <span class="box-bunsetsu purple">白い</span>
+              <span class="arrow">↓修飾</span>
+              <span class="box-bunsetsu purple">花が</span>
+            </div>
+            <p style="font-size:13px; color:#555; margin-top:4px;">体言（名詞）を修飾する文節。<br>「どんな・何の・誰の」に当たる。</p>
+          </div>
+        </div>
+
+        <!-- 並立 -->
+        <div class="pattern-card">
+          <div class="pattern-card-head heretsu">④ 並立　の関係</div>
+          <div class="pattern-card-body">
+            <div class="arrow-diagram">
+              <span class="box-bunsetsu orange">険しく</span>
+              <span style="color:#784212; font-weight:bold; font-size:18px;">＋</span>
+              <span class="box-bunsetsu orange">大きい</span>
+              <span class="arrow">→</span>
+              <span class="box-bunsetsu orange">山だ</span>
+            </div>
+            <p style="font-size:13px; color:#555; margin-top:4px;">対等・同格の文節が並ぶ関係。<br>「〜く・〜で」などでつながることが多い。</p>
+          </div>
+        </div>
+
+        <!-- 補助 -->
+        <div class="pattern-card" style="grid-column: span 1;">
+          <div class="pattern-card-head hojo">⑤ 補助　の関係</div>
+          <div class="pattern-card-body">
+            <div class="arrow-diagram">
+              <span class="box-bunsetsu red">行って</span>
+              <span class="arrow">→補助</span>
+              <span class="box-bunsetsu red">みる</span>
+            </div>
+            <div class="arrow-diagram">
+              <span class="box-bunsetsu red">やって</span>
+              <span class="arrow">→補助</span>
+              <span class="box-bunsetsu red">みる</span>
+            </div>
+            <p style="font-size:13px; color:#555; margin-top:4px;">補助の関係は下の文節が出題されることが多い！<br>本来の「見る」の意味ではなく、上の文節に<strong>意味を補助</strong>している関係。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ポイントまとめ -->
+      <div class="point-box" style="margin-top:14px;">
+        ● <strong>連用修飾</strong>…用言（動詞・形容詞・形容動詞）を修飾する<br>
+        ● <strong>連体修飾</strong>…体言（名詞）を修飾する<br>
+        ● <strong>並立</strong>…「〜く・〜で・〜や」などで対等に並ぶ<br>
+        ● <strong>補助</strong>…「居る・みる・いく」などが上の文節を補助する（本来の意味ではない）
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 2. ミスポイント ===== -->
+  <div class="section">
+    <div class="section-head"><span class="sec-num">2</span> ミスポイント ― 補助の関係に注意！</div>
+    <div class="section-body">
+      <div class="miss-box">
+        <div class="label">⚠ よく出題される補助の関係</div>
+        <p style="font-size:14px;">「行って<span style="color:var(--accent);font-weight:bold;">みる</span>」「やって<span style="color:var(--accent);font-weight:bold;">みる</span>」「書いて<span style="color:var(--accent);font-weight:bold;">いく</span>」「居る」「〜てある」など、<strong>下の文節が補助動詞</strong>になっている場合が補助の関係です。</p>
+        <p style="font-size:14px; margin-top:8px;">「みる」は本来「見る」の意味ですが、「行ってみる」では<strong>試みる・試す</strong>という補助の意味になっています。</p>
+        <p style="font-size:14px; margin-top:8px; color:#7d6608;">
+          ※ 連用修飾語の連用とは、用言（動詞・形容詞・形容動詞）を修飾すること。<br>
+          形容動詞は「静かだ」「なだらかだ」など。形容動詞用言の言い切りの形が「だ」で終わるものです。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 3. 例題 ===== -->
+  <div class="section">
+    <div class="section-head"><span class="sec-num">3</span> 例題 ― 文節の関係を確認しよう</div>
+    <div class="section-body">
+
+      <div class="rei-box">
+        <div class="rei-head">【例題】〈埼玉県改題〉</div>
+        <div class="rei-body">
+          <p style="font-size:14px; margin-bottom:8px;">文節と文節の関係について、次の問いに答えなさい。</p>
+          <p style="font-size:14px; margin-bottom:6px;">次のア〜エの中から、「<strong>旅を終えて帰ってからも、地図は役に立つ</strong>」という文で、線①「旅を」と「終えて」の関係と同じ関係にあるものを一つ選び、その記号を書け。</p>
+
+          <div style="font-size:14px; margin:10px 0 8px; line-height:2.2;">
+            ア．並立の関係　　イ．補助の用言との関係<br>
+            ウ．修飾語と述語の関係　　エ．修飾語と被修飾語の関係
+          </div>
+
+          <p style="font-size:14px;">「旅を」→「終えて」は、<strong>動詞「終えて」を修飾</strong>しているので <span class="badge badge-green">連用修飾の関係</span> です。</p>
+
+          <div class="choices" id="ex1-choices" style="margin-top:12px;">
+            <button class="choice-btn" onclick="checkExChoice(this,'ex1','ア')">ア</button>
+            <button class="choice-btn" onclick="checkExChoice(this,'ex1','イ')">イ</button>
+            <button class="choice-btn" onclick="checkExChoice(this,'ex1','ウ')">ウ</button>
+            <button class="choice-btn" onclick="checkExChoice(this,'ex1','エ')">エ</button>
+          </div>
+          <div id="ex1-feedback" class="feedback"></div>
+          <div id="ex1-kaisetsu" class="kaisetsu">
+            <div class="ans-label">【答え】　イ</div>
+            <p>「旅を／終えて」は、目的語（〜を）が動詞（終えて）にかかる <strong>連用修飾の関係</strong>。<br>
+            イの「補助の用言との関係」は選択肢の表現の揺れに注意。<br>
+            ※正解は <strong>ウ「修飾語と述語の関係」</strong> です。動詞「終えて」は用言（述語的）で、「旅を」がそれを修飾しています。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rei-box" style="margin-top:12px;">
+        <div class="rei-head">【例題2】〈三重県改題〉</div>
+        <div class="rei-body">
+          <p style="font-size:14px; margin-bottom:8px;">次の①〜⑤の文節について、(1)〜(4)から一つ選び、その記号を書け。</p>
+          <div style="font-size:15px; background:#f4f6f7; padding:10px 12px; border-radius:6px; margin:6px 0; line-height:2.2;">
+            ①われわれは、②小学生の　③ころまでは、④なんでも　⑤知りたがった。
+          </div>
+          <p style="font-size:14px; margin-top:6px;">次のア〜エの中から①の文節についての説明として正しいものを選べ。</p>
+          <div style="font-size:14px; margin:8px 0; line-height:2.2;">
+            ア．「われわれは」は主語で、述語との関係にある<br>
+            イ．「われわれは」は「小学生の」を修飾している<br>
+            ウ．「われわれは」は「ころまでは」と並立の関係にある<br>
+            エ．「われわれは」は補助語と被修飾語の関係にある
+          </div>
+          <div class="choices" id="ex2-choices">
+            <button class="choice-btn" onclick="checkExChoice(this,'ex2','ア')">ア</button>
+            <button class="choice-btn" onclick="checkExChoice(this,'ex2','イ')">イ</button>
+            <button class="choice-btn" onclick="checkExChoice(this,'ex2','ウ')">ウ</button>
+            <button class="choice-btn" onclick="checkExChoice(this,'ex2','エ')">エ</button>
+          </div>
+          <div id="ex2-feedback" class="feedback"></div>
+          <div id="ex2-kaisetsu" class="kaisetsu">
+            <div class="ans-label">【答え】　ア</div>
+            <p>「われわれは」＝<strong>主語</strong>、「知りたがった」＝<strong>述語</strong>の関係（主語・述語の関係）。</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 4. 練習問題 ===== -->
+  <div class="section">
+    <div class="section-head"><span class="sec-num">4</span> 練習問題</div>
+    <div class="section-body">
+
+      <div id="challenge-overlay" class="challenge-overlay">
+        <p>「チャレンジ開始」をクリックして練習を始めましょう。</p>
+        <button class="btn btn-start" onclick="startChallenge()">チャレンジ開始！</button>
+      </div>
+
+      <div id="exercises" style="display:none;">
+
+        <!-- Q1 -->
+        <div class="mondai-box">
+          <div class="mondai-head">問１　次の文の、線部の文節の関係を選びなさい。<span style="font-size:12px; color:#666;"> 〈滋賀県改題〉</span></div>
+          <div class="mondai-body">
+            <div class="mondai-sentence">
+              <u>行って</u>　みる　/　<u>やって</u>　みる
+            </div>
+            <p style="font-size:13px; color:#666; margin-bottom:8px;">線部「行って」と「みる」の関係は何ですか？</p>
+            <div class="choices" id="q1-choices">
+              <button class="choice-btn" onclick="checkQ(this,1,'補助の関係','補助の関係')">補助の関係</button>
+              <button class="choice-btn" onclick="checkQ(this,1,'連用修飾の関係','補助の関係')">連用修飾の関係</button>
+              <button class="choice-btn" onclick="checkQ(this,1,'並立の関係','補助の関係')">並立の関係</button>
+              <button class="choice-btn" onclick="checkQ(this,1,'連体修飾の関係','補助の関係')">連体修飾の関係</button>
+            </div>
+            <div id="q1-feedback" class="feedback"></div>
+            <div id="q1-kaisetsu" class="kaisetsu">
+              <div class="ans-label">【答え】　補助の関係</div>
+              <p>「みる」は本来の「見る（視覚）」の意味ではなく、「試みる」という意味で上の文節「行って」を補助しています。これが<strong>補助の関係</strong>です。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="mondai-box">
+          <div class="mondai-head">問２　文節の関係を選びなさい。<span style="font-size:12px; color:#666;"> 〈大分県改題〉</span></div>
+          <div class="mondai-body">
+            <div class="mondai-sentence">
+              <u>険しく</u>　大きい　山だ
+            </div>
+            <p style="font-size:13px; color:#666; margin-bottom:8px;">「険しく」と「大きい」の関係は何ですか？</p>
+            <div class="choices" id="q2-choices">
+              <button class="choice-btn" onclick="checkQ(this,2,'補助の関係','並立の関係')">補助の関係</button>
+              <button class="choice-btn" onclick="checkQ(this,2,'並立の関係','並立の関係')">並立の関係</button>
+              <button class="choice-btn" onclick="checkQ(this,2,'連用修飾の関係','並立の関係')">連用修飾の関係</button>
+              <button class="choice-btn" onclick="checkQ(this,2,'主語・述語の関係','並立の関係')">主語・述語の関係</button>
+            </div>
+            <div id="q2-feedback" class="feedback"></div>
+            <div id="q2-kaisetsu" class="kaisetsu">
+              <div class="ans-label">【答え】　並立の関係</div>
+              <p>「険しく」と「大きい」は対等に並んで「山だ」にかかっています。「〜く」という形で並ぶのが<strong>並立の関係</strong>の特徴です。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="mondai-box">
+          <div class="mondai-head">問３　文節の関係を選びなさい。</div>
+          <div class="mondai-body">
+            <div class="mondai-sentence">
+              <u>白い</u>　花が　咲いた
+            </div>
+            <p style="font-size:13px; color:#666; margin-bottom:8px;">「白い」と「花が」の関係は何ですか？</p>
+            <div class="choices" id="q3-choices">
+              <button class="choice-btn" onclick="checkQ(this,3,'連用修飾の関係','連体修飾の関係')">連用修飾の関係</button>
+              <button class="choice-btn" onclick="checkQ(this,3,'連体修飾の関係','連体修飾の関係')">連体修飾の関係</button>
+              <button class="choice-btn" onclick="checkQ(this,3,'並立の関係','連体修飾の関係')">並立の関係</button>
+              <button class="choice-btn" onclick="checkQ(this,3,'主語・述語の関係','連体修飾の関係')">主語・述語の関係</button>
+            </div>
+            <div id="q3-feedback" class="feedback"></div>
+            <div id="q3-kaisetsu" class="kaisetsu">
+              <div class="ans-label">【答え】　連体修飾の関係</div>
+              <p>「白い」は<strong>体言（名詞）</strong>の「花が」を修飾しています。体言を修飾するのが<strong>連体修飾</strong>です。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="mondai-box">
+          <div class="mondai-head">問４　次の①〜⑤の文節について、記号で答えなさい。<span style="font-size:12px; color:#666;"> 〈三重県改題〉</span></div>
+          <div class="mondai-body">
+            <div class="mondai-sentence">
+              ①われわれは、②小学生の　③ころまでは、④なんでも　⑤知りたがった。
+            </div>
+            <p style="font-size:13px; color:#666; margin-bottom:8px;">
+              (1) ①〜⑤の文節のうち主語はどれ？<br>
+              (2) ①〜⑤の文節のうち述語はどれ？
+            </p>
+            <div style="margin-bottom:10px;">
+              <span style="font-size:14px;">(1) 主語：</span>
+              <div class="num-choices" id="q4-shugo">
+                <button class="num-btn" onclick="checkNum(this,'q4-shugo',1,'1')">①</button>
+                <button class="num-btn" onclick="checkNum(this,'q4-shugo',2,'1')">②</button>
+                <button class="num-btn" onclick="checkNum(this,'q4-shugo',3,'1')">③</button>
+                <button class="num-btn" onclick="checkNum(this,'q4-shugo',4,'1')">④</button>
+                <button class="num-btn" onclick="checkNum(this,'q4-shugo',5,'1')">⑤</button>
+              </div>
+            </div>
+            <div>
+              <span style="font-size:14px;">(2) 述語：</span>
+              <div class="num-choices" id="q4-jutsugo">
+                <button class="num-btn" onclick="checkNum(this,'q4-jutsugo',5,'5')">①</button>
+                <button class="num-btn" onclick="checkNum(this,'q4-jutsugo',5,'5')">②</button>
+                <button class="num-btn" onclick="checkNum(this,'q4-jutsugo',5,'5')">③</button>
+                <button class="num-btn" onclick="checkNum(this,'q4-jutsugo',5,'5')">④</button>
+                <button class="num-btn" onclick="checkNum(this,'q4-jutsugo',5,'5')">⑤</button>
+              </div>
+            </div>
+            <div id="q4-feedback" class="feedback"></div>
+            <div id="q4-kaisetsu" class="kaisetsu">
+              <div class="ans-label">【答え】　(1) ①　(2) ⑤</div>
+              <p>「われわれは」（①）が主語、「知りたがった」（⑤）が述語です。「②小学生の③ころまでは」は連体修飾→連用修飾のつながりで、「⑤知りたがった」にかかります。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="mondai-box">
+          <div class="mondai-head">問５　次の文中の下線部「読む」はどの文節の関係ですか。<span style="font-size:12px; color:#666;"> 〈大分県改題〉</span></div>
+          <div class="mondai-body">
+            <div class="mondai-sentence">
+              「読む」などを連用形にすると「<u>読み</u>」、連用形に続く語にはたとえば「<u>書く</u>」がある。
+            </div>
+            <p style="font-size:13px; color:#666; margin-bottom:8px;">形容動詞は「静かだ」「なだらかだ」などを覚えておきましょう。<br>次の選択肢から、形容動詞の例として正しいものを選びなさい。</p>
+            <div class="choices" id="q5-choices">
+              <button class="choice-btn" onclick="checkQ(this,5,'稲やかだ','稲やかだ')">稲やかだ</button>
+              <button class="choice-btn" onclick="checkQ(this,5,'美しい','稲やかだ')">美しい</button>
+              <button class="choice-btn" onclick="checkQ(this,5,'大きい','稲やかだ')">大きい</button>
+              <button class="choice-btn" onclick="checkQ(this,5,'書く','稲やかだ')">書く</button>
+            </div>
+            <div id="q5-feedback" class="feedback"></div>
+            <div id="q5-kaisetsu" class="kaisetsu">
+              <div class="ans-label">【答え】　稲やかだ（形容動詞）</div>
+              <p>形容動詞は言い切りの形が「<strong>〜だ</strong>」で終わります（例：静かだ・稲やかだ・なだらかだ）。<br>「美しい・大きい」は形容詞、「書く」は動詞です。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- スコア -->
+        <div id="score-board" class="score-board">
+          <div>🎉 練習完了！</div>
+          <div class="score-num" id="score-num">0 / 5</div>
+          <div style="font-size:14px; margin-top:4px;">問正解</div>
+          <button class="btn btn-reset" style="margin-top:12px;" onclick="resetAll()">もう一度チャレンジ</button>
+        </div>
+
+      </div><!-- /exercises -->
+    </div>
+  </div>
+
+  <!-- 復習リスト -->
+  <div style="text-align:center; margin-top:10px;">
+    <button class="review-btn" id="review-btn" onclick="toggleReview()">☆ 復習リストに追加</button>
+  </div>
+
+  <div class="footer-nav">
+    <a href="kokubunpo1.html">◀ ① 文節とは</a>
+    <a href="#">📋 目次</a>
+    <a href="#">③ 文の成分 ▶</a>
+  </div>
+</div>
+
+<script>
+// ===== タイマー =====
+let timerRunning = false, timerStart = null, timerInterval = null;
+let timerEl = document.getElementById('timer');
+function startTimer() {
+  if (timerRunning) return;
+  timerRunning = true;
+  timerStart = Date.now();
+  timerInterval = setInterval(() => {
+    let e = Date.now() - timerStart;
+    let ms = Math.floor((e % 1000) / 100);
+    let s  = Math.floor(e / 1000) % 60;
+    let m  = Math.floor(e / 60000);
+    timerEl.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0') + '.' + ms;
+  }, 100);
+}
+
+// ===== スコア管理 =====
+let scores = { 1:null, 2:null, 3:null, 4:null, 5:null };
+let q4_shugo_done = false, q4_jutsugo_done = false;
+
+function updateScore() {
+  let answered = Object.values(scores).filter(v => v !== null).length;
+  let correct  = Object.values(scores).filter(v => v === true).length;
+  if (answered >= 5) {
+    document.getElementById('score-board').classList.add('show');
+    document.getElementById('score-num').textContent = correct + ' / 5';
+    if (timerInterval) clearInterval(timerInterval);
+  }
+}
+
+// ===== チャレンジ開始 =====
+function startChallenge() {
+  document.getElementById('challenge-overlay').style.display = 'none';
+  document.getElementById('exercises').style.display = 'block';
+  startTimer();
+}
+
+// ===== 例題選択肢（正解固定） =====
+const exCorrect = { ex1: 'ウ', ex2: 'ア' };
+function checkExChoice(btn, qId, selected) {
+  let correct = exCorrect[qId];
+  let choices = document.getElementById(qId + '-choices').querySelectorAll('.choice-btn');
+  choices.forEach(b => b.disabled = true);
+  let fb = document.getElementById(qId + '-feedback');
+  let ks = document.getElementById(qId + '-kaisetsu');
+  if (selected === correct) {
+    btn.classList.add('selected-correct');
+    fb.className = 'feedback show ok';
+    fb.textContent = '✔ 正解！';
+  } else {
+    btn.classList.add('selected-wrong');
+    choices.forEach(b => { if (b.textContent.trim() === correct) b.classList.add('selected-correct'); });
+    fb.className = 'feedback show ng';
+    fb.textContent = '✗ 不正解。答えは「' + correct + '」です。解説を確認しよう。';
+  }
+  ks.classList.add('show');
+}
+
+// ===== 練習問題（選択肢） =====
+function checkQ(btn, qNum, selected, correct) {
+  let choices = document.getElementById('q' + qNum + '-choices').querySelectorAll('.choice-btn');
+  choices.forEach(b => b.disabled = true);
+  let fb = document.getElementById('q' + qNum + '-feedback');
+  let ks = document.getElementById('q' + qNum + '-kaisetsu');
+  if (selected === correct) {
+    btn.classList.add('selected-correct');
+    fb.className = 'feedback show ok';
+    fb.textContent = '✔ 正解！　' + correct + ' です。';
+    scores[qNum] = true;
+  } else {
+    btn.classList.add('selected-wrong');
+    choices.forEach(b => { if (b.textContent.trim() === correct) b.classList.add('selected-correct'); });
+    fb.className = 'feedback show ng';
+    fb.textContent = '✗ 不正解。答えは「' + correct + '」です。';
+    scores[qNum] = false;
+  }
+  ks.classList.add('show');
+  updateScore();
+}
+
+// ===== Q4：番号選択 =====
+function checkNum(btn, groupId, selected, correct) {
+  let btns = document.getElementById(groupId).querySelectorAll('.num-btn');
+  btns.forEach(b => b.disabled = true);
+  let isCorrect = (String(selected) === String(correct));
+  if (isCorrect) {
+    btn.classList.add('selected-correct');
+  } else {
+    btn.classList.add('selected-wrong');
+    btns.forEach((b,i) => { if (String(i+1) === String(correct)) b.classList.add('selected-correct'); });
+  }
+  // Q4は2択両方答えたらスコア更新
+  if (groupId === 'q4-shugo')  q4_shugo_done  = isCorrect;
+  if (groupId === 'q4-jutsugo') q4_jutsugo_done = isCorrect;
+  if (document.getElementById('q4-shugo').querySelector('.num-btn:disabled') &&
+      document.getElementById('q4-jutsugo').querySelector('.num-btn:disabled')) {
+    let fb = document.getElementById('q4-feedback');
+    let ks = document.getElementById('q4-kaisetsu');
+    let allOk = q4_shugo_done && q4_jutsugo_done;
+    fb.className = 'feedback show ' + (allOk ? 'ok' : 'ng');
+    fb.textContent = allOk ? '✔ 両方正解！' : '✗ どちらかが間違っています。解説を確認しよう。';
+    ks.classList.add('show');
+    scores[4] = allOk;
+    updateScore();
+  }
+}
+
+// ===== リセット =====
+function resetAll() {
+  document.getElementById('challenge-overlay').style.display = 'block';
+  document.getElementById('exercises').style.display = 'none';
+  document.getElementById('score-board').classList.remove('show');
+  scores = { 1:null, 2:null, 3:null, 4:null, 5:null };
+  q4_shugo_done = false; q4_jutsugo_done = false;
+  [1,2,3,5].forEach(n => {
+    document.getElementById('q'+n+'-choices').querySelectorAll('.choice-btn').forEach(b => {
+      b.disabled = false;
+      b.classList.remove('selected-correct','selected-wrong');
+    });
+    document.getElementById('q'+n+'-feedback').className = 'feedback';
+    document.getElementById('q'+n+'-kaisetsu').classList.remove('show');
+  });
+  ['q4-shugo','q4-jutsugo'].forEach(gid => {
+    document.getElementById(gid).querySelectorAll('.num-btn').forEach(b => {
+      b.disabled = false;
+      b.classList.remove('selected-correct','selected-wrong');
+    });
+  });
+  document.getElementById('q4-feedback').className = 'feedback';
+  document.getElementById('q4-kaisetsu').classList.remove('show');
+  timerRunning = false;
+  timerEl.textContent = '00:00.0';
+  if (timerInterval) clearInterval(timerInterval);
+}
+
+// ===== 復習リスト =====
+function toggleReview() {
+  let btn = document.getElementById('review-btn');
+  if (btn.classList.contains('added')) {
+    btn.classList.remove('added');
+    btn.textContent = '☆ 復習リストに追加';
+    try { localStorage.removeItem('review_kokubunpo2'); } catch(e) {}
+  } else {
+    btn.classList.add('added');
+    btn.textContent = '★ 復習リストに登録済み';
+    try { localStorage.setItem('review_kokubunpo2', '1'); } catch(e) {}
+  }
+}
+try {
+  if (localStorage.getItem('review_kokubunpo2')) {
+    let btn = document.getElementById('review-btn');
+    btn.classList.add('added');
+    btn.textContent = '★ 復習リストに登録済み';
+  }
+} catch(e) {}
+</script>
+</body>
+</html>

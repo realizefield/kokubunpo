@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国文法：④ 品詞・自立語と付属語</title>
+<style>
+  :root {
+    --main:    #1a5276;
+    --accent:  #e74c3c;
+    --accent2: #f39c12;
+    --green:   #1e8449;
+    --purple:  #6c3483;
+    --bg:      #fafafa;
+    --card:    #ffffff;
+    --border:  #d5d8dc;
+    --text:    #2c3e50;
+    --light:   #eaf0fb;
+    --hint:    #fef9e7;
+    --correct: #d5f5e3;
+    --wrong:   #fadbd8;
+    --radius:  8px;
+    --shadow:  0 2px 8px rgba(0,0,0,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Meiryo",sans-serif;
+    background:var(--bg);color:var(--text);
+    font-size:15px;line-height:1.75;
+  }
+
+  /* ── ナビ ── */
+  .top-nav{
+    background:var(--main);color:#fff;
+    padding:10px 16px;
+    display:flex;align-items:center;justify-content:space-between;
+    font-size:13px;flex-wrap:wrap;gap:6px;
+  }
+  .top-nav a{color:#cde;text-decoration:none;}
+  .top-nav a:hover{text-decoration:underline;}
+  .nav-links{display:flex;gap:10px;align-items:center;}
+  .timer-box{
+    background:rgba(255,255,255,.15);border-radius:4px;
+    padding:3px 10px;font-size:13px;font-variant-numeric:tabular-nums;
+  }
+
+  .container{max-width:820px;margin:0 auto;padding:18px 14px 50px;}
+  h1.page-title{
+    font-size:20px;color:var(--main);
+    border-left:5px solid var(--main);
+    padding:4px 12px;margin-bottom:18px;
+  }
+
+  /* ── セクション ── */
+  .section{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:var(--radius);box-shadow:var(--shadow);
+    margin-bottom:22px;overflow:hidden;
+  }
+  .section-head{
+    background:var(--main);color:#fff;
+    font-size:14px;font-weight:bold;
+    padding:8px 14px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .sec-num{
+    background:rgba(255,255,255,.25);border-radius:50%;
+    width:24px;height:24px;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:13px;flex-shrink:0;
+  }
+  .section-body{padding:16px;}
+
+  /* ── ツリー図 ── */
+  .tree-wrap{
+    overflow-x:auto;padding:10px 0;
+  }
+  .tree{
+    display:flex;flex-direction:column;align-items:flex-start;
+    min-width:580px;
+  }
+  .tree-root{
+    background:var(--main);color:#fff;
+    font-weight:bold;font-size:15px;
+    padding:6px 24px;border-radius:6px;
+    margin-left:180px;
+  }
+  .tree-level1{
+    display:flex;gap:60px;margin-top:10px;margin-left:0;
+  }
+  .tree-branch{
+    display:flex;flex-direction:column;align-items:center;
+    gap:6px;
+  }
+  .tree-node{
+    padding:5px 18px;border-radius:6px;
+    font-weight:bold;font-size:14px;
+    border:2px solid;
+    white-space:nowrap;
+  }
+  .node-jiritsu{ background:#d6eaf8; border-color:var(--main); color:var(--main); }
+  .node-fuzoku{ background:#f5eef8; border-color:var(--purple); color:var(--purple); }
+  .node-katsuyoari{ background:#d5f5e3; border-color:var(--green); color:var(--green); }
+  .node-katsuyonai{ background:#fef9e7; border-color:var(--accent2); color:#7d6608; }
+  .node-katsuyo{ background:#fadbd8; border-color:var(--accent); color:var(--accent); }
+
+  .tree-sub{
+    display:flex;flex-wrap:wrap;gap:6px;justify-content:center;
+    margin-top:4px;
+  }
+  .tree-leaf{
+    background:#f4f6f7;border:1px solid var(--border);
+    border-radius:4px;padding:3px 10px;
+    font-size:13px;color:#444;
+    white-space:nowrap;
+  }
+  .tree-connector{
+    width:2px;height:16px;background:#bbb;
+    margin:0 auto;
+  }
+  .tree-hline{
+    border-top:2px solid #bbb;
+    width:100%;margin:0;
+  }
+
+  /* ── 品詞分類表 ── */
+  .hinshi-table{
+    width:100%;border-collapse:collapse;
+    font-size:13px;margin-top:10px;
+  }
+  .hinshi-table th{
+    background:var(--main);color:#fff;
+    padding:6px 10px;text-align:center;
+    border:1px solid #aaa;
+  }
+  .hinshi-table td{
+    padding:6px 10px;border:1px solid #ccc;
+    vertical-align:top;
+  }
+  .hinshi-table tr:nth-child(even) td{ background:#f4f6f7; }
+  .tag{
+    display:inline-block;border-radius:10px;
+    padding:1px 8px;font-size:11px;color:#fff;font-weight:bold;
+    margin-right:3px;
+  }
+  .tag-j{ background:var(--main); }
+  .tag-f{ background:var(--purple); }
+  .tag-k{ background:var(--green); }
+  .tag-nk{ background:#c0392b; }
+
+  /* ── 重要・ポイントボックス ── */
+  .important-box{
+    background:#fdf2e9;border:2px solid var(--accent2);
+    border-radius:var(--radius);padding:12px 16px;margin:10px 0;
+  }
+  .important-box .label{font-weight:bold;color:var(--accent2);font-size:13px;margin-bottom:4px;}
+  .point-box{
+    background:var(--light);border-left:4px solid var(--main);
+    border-radius:0 var(--radius) var(--radius) 0;
+    padding:10px 14px;margin:10px 0;font-size:14px;
+  }
+  .point-box strong{color:var(--accent);}
+
+  /* ── 例題ボックス ── */
+  .rei-box{
+    border:2px solid var(--main);border-radius:var(--radius);
+    overflow:hidden;margin:10px 0;
+  }
+  .rei-head{
+    background:#d6eaf8;color:var(--main);
+    font-weight:bold;font-size:14px;padding:6px 12px;
+  }
+  .rei-body{padding:12px 14px;font-size:14px;}
+
+  /* ── 文節分割表示 ── */
+  .bunsetsu-line{
+    display:flex;align-items:center;flex-wrap:wrap;
+    gap:4px;font-size:16px;margin:8px 0;
+  }
+  .b{ display:inline-block;background:#d6eaf8;border-radius:4px;padding:1px 6px;font-weight:bold;color:var(--main); }
+  .bj{ background:#f5eef8;color:var(--purple);border-radius:4px;padding:1px 6px;font-weight:bold; }
+  .slash-ans{color:var(--green);font-weight:bold;margin:0 2px;}
+
+  /* ── 穴埋めブランク ── */
+  .blank{
+    display:inline-block;min-width:80px;
+    border-bottom:2px solid var(--main);
+    text-align:center;padding:1px 6px;
+    font-size:15px;color:var(--main);font-weight:bold;
+    background:#eaf0fb;border-radius:3px;
+    cursor:pointer;transition:background .2s;user-select:none;
+  }
+  .blank:hover{background:#d0e8f8;}
+  .blank.revealed{background:var(--correct);color:var(--green);border-color:var(--green);}
+
+  /* ── 問題ボックス ── */
+  .mondai-box{
+    border:1px solid var(--border);border-radius:var(--radius);
+    margin-bottom:18px;overflow:hidden;
+  }
+  .mondai-head{
+    background:#e8f6f3;padding:8px 14px;
+    font-size:14px;font-weight:bold;color:#1a5276;
+    border-bottom:1px solid var(--border);
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .pref-tag{font-size:11px;font-weight:normal;color:#fff;background:#7f8c8d;border-radius:8px;padding:1px 8px;}
+  .mondai-body{padding:13px 14px;}
+  .q-sentence{
+    font-size:16px;line-height:2.2;
+    background:#f4f6f7;padding:10px 14px;
+    border-radius:6px;margin-bottom:10px;
+    letter-spacing:.05em;
+  }
+
+  /* ── 選択肢 ── */
+  .choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+  .c-btn{
+    background:#eaf0fb;border:2px solid var(--main);
+    border-radius:20px;padding:6px 20px;
+    font-size:14px;cursor:pointer;font-family:inherit;
+    transition:all .2s;color:var(--main);font-weight:bold;
+  }
+  .c-btn:hover{background:var(--main);color:#fff;}
+  .c-btn.ok {background:var(--correct);border-color:var(--green);color:var(--green);}
+  .c-btn.ng {background:var(--wrong);border-color:var(--accent);color:var(--accent);}
+  .c-btn:disabled{opacity:.6;cursor:not-allowed;}
+
+  /* ── テキスト入力 ── */
+  .txt-input{
+    border:2px solid var(--main);border-radius:4px;
+    padding:3px 10px;font-size:15px;
+    min-width:100px;outline:none;font-family:inherit;
+    transition:border-color .2s;
+  }
+  .txt-input:focus{border-color:var(--accent2);background:#fffde7;}
+  .txt-input.correct{background:var(--correct);border-color:var(--green);}
+  .txt-input.wrong  {background:var(--wrong);border-color:var(--accent);}
+
+  /* ── フィードバック・解説 ── */
+  .fb{margin-top:10px;padding:8px 14px;border-radius:var(--radius);font-size:14px;display:none;}
+  .fb.show{display:block;}
+  .fb.ok{background:var(--correct);color:var(--green);}
+  .fb.ng{background:var(--wrong);color:var(--accent);}
+  .kaisetsu{background:#f9f9f9;border-top:2px dashed var(--accent2);padding:12px 14px;font-size:14px;display:none;}
+  .kaisetsu.show{display:block;}
+  .kaisetsu .al{font-weight:bold;color:var(--main);margin-bottom:4px;}
+
+  /* ── ボタン群 ── */
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+  .btn{padding:9px 22px;border-radius:24px;border:none;font-size:14px;font-family:inherit;font-weight:bold;cursor:pointer;transition:all .2s;}
+  .btn-primary{background:var(--main);color:#fff;}
+  .btn-primary:hover{background:#154360;}
+  .btn-start{background:#e8820c;color:#fff;}
+  .btn-start:hover{background:#c96e08;}
+  .btn-check{background:#3aaa35;color:#fff;}
+  .btn-check:hover{background:#2d8a29;}
+  .btn-reset{background:#8e9eab;color:#fff;}
+  .btn-reset:hover{background:#738290;}
+  .btn-hint{background:var(--hint);color:#7d6608;border:1px solid var(--accent2);}
+  .btn-hint:hover{background:#fdebd0;}
+
+  /* ── チャレンジ開始 ── */
+  .challenge-overlay{background:rgba(250,250,250,.97);border:2px dashed var(--border);border-radius:var(--radius);text-align:center;padding:24px;margin-top:6px;}
+  .challenge-overlay p{color:#888;margin-bottom:14px;}
+
+  /* ── スコアボード ── */
+  .score-board{background:var(--main);color:#fff;border-radius:var(--radius);padding:20px;text-align:center;margin-top:20px;display:none;}
+  .score-board.show{display:block;}
+  .score-num{font-size:40px;font-weight:bold;}
+
+  /* ── 復習ボタン ── */
+  .review-btn{background:#fff;border:2px solid var(--accent2);color:var(--accent2);border-radius:24px;padding:8px 20px;font-size:14px;font-weight:bold;cursor:pointer;font-family:inherit;margin-top:10px;transition:all .2s;}
+  .review-btn:hover{background:var(--accent2);color:#fff;}
+  .review-btn.added{background:var(--accent2);color:#fff;}
+
+  /* ── フッター ── */
+  .footer-nav{background:#eaf0fb;border-top:1px solid var(--border);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:30px;}
+  .footer-nav a{color:var(--main);text-decoration:none;font-size:14px;font-weight:bold;padding:6px 14px;border:2px solid var(--main);border-radius:20px;transition:all .2s;}
+  .footer-nav a:hover{background:var(--main);color:#fff;}
+
+  /* 進捗 */
+  .progress-wrap{background:#e0e0e0;border-radius:8px;height:10px;margin:12px 0 4px;}
+  .progress-bar{background:var(--main);border-radius:8px;height:10px;width:0%;transition:width .5s;}
+  .progress-label{font-size:12px;color:#888;text-align:right;}
+
+  /* 活用表 */
+  .katsuyo-table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0;}
+  .katsuyo-table th{background:#117a65;color:#fff;padding:5px 8px;border:1px solid #aaa;text-align:center;}
+  .katsuyo-table td{padding:5px 8px;border:1px solid #ccc;text-align:center;}
+  .katsuyo-table tr:nth-child(even) td{background:#f0faf5;}
+
+  @keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.13)}100%{transform:scale(1)}}
+  .pop{animation:pop .3s ease;}
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="nav-links">
+    <a href="kokubunpo3.html">◀ ③ 確認テスト</a>
+    <a href="#">📋 目次</a>
+    <a href="#">⑤ 動詞の活用 ▶</a>
+  </div>
+  <div class="timer-box">TIME: <span id="timer">00:00.0</span></div>
+</nav>
+
+<div class="container">
+  <h1 class="page-title">📝 国文法　④　品詞・自立語と付属語</h1>
+
+  <!-- ===== 1. 自立語と付属語 ===== -->
+  <div class="section">
+    <div class="section-head"><span class="sec-num">1</span> 自立語と付属語</div>
+    <div class="section-body">
+
+      <div class="important-box">
+        <div class="label">【定義】</div>
+        <p>● <strong>自立語</strong>…それだけで意味がわかり、文節をつくることができる単語。自立語の後に付属語がつくことがある。</p>
+        <p style="margin-top:6px;">● <strong>付属語</strong>…それだけでは意味をなさず、必ず自立語の後につく単語。付属語だけでは文節をつくれない。</p>
+      </div>
+
+      <!-- 例題１ -->
+      <div class="rei-box">
+        <div class="rei-head">【例題】次の文を文節に区切ってみましょう。</div>
+        <div class="rei-body">
+          <div class="q-sentence" style="font-size:17px;">
+            彼は　少し　離れた　ところに　いた。
+          </div>
+          <p style="font-size:14px; margin: 8px 0 4px;">文節ごとに区切ると：</p>
+          <div class="bunsetsu-line">
+            <span class="b">彼は</span><span class="slash-ans">／</span>
+            <span class="b">少し</span><span class="slash-ans">／</span>
+            <span class="b">離れた</span><span class="slash-ans">／</span>
+            <span class="b">ところに</span><span class="slash-ans">／</span>
+            <span class="b">いた。</span>
+          </div>
+          <p style="font-size:14px; margin-top:10px;">各文節の自立語・付属語：</p>
+          <table class="hinshi-table" style="margin-top:6px;">
+            <tr>
+              <th>文節</th>
+              <th>自立語</th>
+              <th>付属語</th>
+            </tr>
+            <tr><td>彼は</td><td><span class="tag tag-j">自立</span>彼</td><td><span class="tag tag-f">付属</span>は（助詞）</td></tr>
+            <tr><td>少し</td><td><span class="tag tag-j">自立</span>少し</td><td>—</td></tr>
+            <tr><td>離れた</td><td><span class="tag tag-j">自立</span>離れ（動詞）</td><td><span class="tag tag-f">付属</span>た（助動詞）</td></tr>
+            <tr><td>ところに</td><td><span class="tag tag-j">自立</span>ところ（名詞）</td><td><span class="tag tag-f">付属</span>に（助詞）</td></tr>
+            <tr><td>いた</td><td><span class="tag tag-j">自立</span>い（動詞）</td><td><span class="tag tag-f">付属</span>た（助動詞）</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- 練習 -->
+      <div class="rei-box" style="margin-top:12px;">
+        <div class="rei-head">【練習】次の文節の（　）に当てはまる語を答えましょう。（クリックで確認）</div>
+        <div class="rei-body">
+          <div class="q-sentence" style="font-size:16px;">
+            彼は　少し　離れた　ところに　いた。
+          </div>
+          <div style="font-size:15px; margin-top:10px; line-height:2.4;">
+            <div>①「彼は」の付属語は
+              <span class="blank" id="bl1" onclick="reveal('bl1','bl1-ans')">　　　</span>
+              <span id="bl1-ans" style="display:none; color:var(--green); font-size:13px; margin-left:6px;">✔ は（助詞）</span>
+            </div>
+            <div>②「離れた」の自立語は
+              <span class="blank" id="bl2" onclick="reveal('bl2','bl2-ans')">　　　</span>
+              <span id="bl2-ans" style="display:none; color:var(--green); font-size:13px; margin-left:6px;">✔ 離れ（動詞）</span>
+            </div>
+            <div>③「ところに」の付属語は
+              <span class="blank" id="bl3" onclick="reveal('bl3','bl3-ans')">　　　</span>
+              <span id="bl3-ans" style="display:none; color:var(--green); font-size:13px; margin-left:6px;">✔ に（助詞）</span>
+            </div>
+            <div>④「少し」のように付属語がつかない文節の自立語は
+              <span class="blank" id="bl4" onclick="reveal('bl4','bl4-ans')">何という種類</span>
+              <span id="bl4-ans" style="display:none; color:var(--green); font-size:13px; margin-left:6px;">✔ 独立語になれる（副詞）</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 2. 自立語・付属語の練習問題 ===== -->
+  <div class="section">
+    <div class="section-head"><span class="sec-num">2</span> 自立語・付属語の確認練習</div>
+    <div class="section-body">
+
+      <div class="point-box">
+        ● 文節の<strong>最初の単語</strong>が必ず自立語。2番目以降が付属語（助詞・助動詞）。<br>
+        ● 自立語は：名詞・代名詞・動詞・形容詞・形容動詞・副詞・連体詞・感動詞<br>
+        ● 付属語は：<strong>助詞・助動詞</strong>の2種類のみ
+      </div>
+
+      <!-- 練習 クリック式 -->
+      <div class="rei-box" style="margin-top:12px;">
+        <div class="rei-head">【練習】次の文の①〜③に答えなさい。（クリックで確認）</div>
+        <div class="rei-body">
+          <div class="q-sentence">
+            彼は<span style="color:var(--accent);font-weight:bold;">②</span>　少し<span style="color:var(--accent);font-weight:bold;">③</span>　離れた　ところに　いた。
+          </div>
+          <div style="font-size:15px; line-height:2.6;">
+            <p>①「それだけで意味がわかり文節をつくることができる単語」を何というか。</p>
+            <span class="blank" id="bl5" onclick="reveal('bl5','bl5-ans')">　答え　</span>
+            <span id="bl5-ans" style="display:none; color:var(--green); font-size:14px; margin-left:6px;">✔ 自立語</span>
+            <br><br>
+            <p>②「それだけでは意味をなさず文節をつくることができない単語」を何というか。</p>
+            <span class="blank" id="bl6" onclick="reveal('bl6','bl6-ans')">　答え　</span>
+            <span id="bl6-ans" style="display:none; color:var(--green); font-size:14px; margin-left:6px;">✔ 付属語</span>
+            <br><br>
+            <p>③「次のような単語を何というか」→ この問に答えるとき、付属語は何種類あるか。</p>
+            <span class="blank" id="bl7" onclick="reveal('bl7','bl7-ans')">　答え　</span>
+            <span id="bl7-ans" style="display:none; color:var(--green); font-size:14px; margin-left:6px;">✔ 2種類（助詞・助動詞）</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 3. 活用する語・しない語 ===== -->
+  <div class="section">
+    <div class="section-head"><span class="sec-num">3</span> 活用する語・活用しない語</div>
+    <div class="section-body">
+      <div class="important-box">
+        <div class="label">【定義】</div>
+        <p>● <strong>活用する語</strong>…後に続く言葉によって形が変化する。これを「活用」といいます。<br>
+        　動詞・形容詞・形容動詞（用言）と、助動詞がこれにあたります。</p>
+        <p style="margin-top:6px;">● <strong>活用しない語</strong>…前後の文脈によって形が変化しない語。<br>
+        　名詞・副詞・連体詞・接続詞・感動詞・助詞はこれにあたります。</p>
+      </div>
+
+      <!-- 例題 -->
+      <div class="rei-box">
+        <div class="rei-head">【例題】次の下線部の単語を「活用する語」と「活用しない語」に分けなさい。</div>
+        <div class="rei-body">
+          <div class="q-sentence">
+            <u>読む</u>　　<u>美しい</u>　　<u>書けば</u>　　<u>私</u>　　<u>東京</u>　　<u>また</u>
+          </div>
+          <p style="font-size:14px; margin-top:8px;">「読む」は「読ま・読み・読む・読め・読も」と形が変わる → <strong>活用する語（動詞）</strong></p>
+          <p style="font-size:14px; margin-top:4px;">「私」「東京」「また」は形が変わらない → <strong>活用しない語</strong></p>
+
+          <table class="hinshi-table" style="margin-top:12px;">
+            <tr>
+              <th>語</th>
+              <th>活用する／しない</th>
+              <th>品詞</th>
+            </tr>
+            <tr><td>読む</td><td><span class="tag tag-k">活用あり</span></td><td>動詞</td></tr>
+            <tr><td>美しい</td><td><span class="tag tag-k">活用あり</span></td><td>形容詞</td></tr>
+            <tr><td>書けば</td><td><span class="tag tag-k">活用あり</span></td><td>動詞（已然形・仮定形）</td></tr>
+            <tr><td>私</td><td><span class="tag tag-nk">活用なし</span></td><td>名詞（代名詞）</td></tr>
+            <tr><td>東京</td><td><span class="tag tag-nk">活用なし</span></td><td>名詞</td></tr>
+            <tr><td>また</td><td><span class="tag tag-nk">活用なし</span></td><td>接続詞</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- 活用の確認 -->
+      <div class="point-box" style="margin-top:12px;">
+        <strong>「見る」の活用例</strong>（後に続く言葉によって形が変化する）<br>
+        見<strong>ない</strong>／見<strong>ます</strong>／見<strong>る</strong>（言い切り）／見<strong>れば</strong>／見<strong>よ</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 4. 品詞の分類 ===== -->
+  <div class="section">
+    <div class="section-head"><span class="sec-num">4</span> 品詞の分類</div>
+    <div class="section-body">
+      <p style="font-size:14px; margin-bottom:10px;">単語はその性質によって次のように分類されています。</p>
+
+      <!-- ツリー図 -->
+      <div class="tree-wrap">
+        <div class="tree">
+          <div style="display:flex; gap:80px; margin-left:10px;">
+            <!-- 自立語 -->
+            <div>
+              <div class="tree-node node-jiritsu" style="margin-bottom:6px;">自立語</div>
+              <!-- 活用あり -->
+              <div style="margin-left:10px;">
+                <div class="tree-node node-katsuyoari" style="font-size:13px; margin-bottom:4px;">活用がある ▶ 用言</div>
+                <div style="margin-left:16px; font-size:13px; line-height:2; color:#155724;">
+                  • 動詞（読む・歩く・植える）<br>
+                  • 形容詞（美しい・明るい・早い）<br>
+                  • 形容動詞（静かだ・大切だ・急だ）
+                </div>
+              </div>
+              <!-- 活用なし -->
+              <div style="margin-left:10px; margin-top:8px;">
+                <div class="tree-node node-katsuyonai" style="font-size:13px; margin-bottom:4px;">活用がない</div>
+                <div style="margin-left:16px; font-size:13px; line-height:2; color:#7d6608;">
+                  • <strong>主語になる</strong> → 名詞（体言）<br>
+                  &emsp;（木・東京・一本・ぼく）<br>
+                  • <strong>修飾語になる</strong> → 副詞・連体詞<br>
+                  &emsp;（もっと・まだ・たぶん）<br>
+                  &emsp;（あの・大きな）<br>
+                  • <strong>接続語になる</strong> → 接続詞<br>
+                  &emsp;（しかし・また・だから）<br>
+                  • <strong>独立語になる</strong> → 感動詞<br>
+                  &emsp;（まあ・はい・いいえ・もしもし）
+                </div>
+              </div>
+            </div>
+            <!-- 付属語 -->
+            <div>
+              <div class="tree-node node-fuzoku" style="margin-bottom:6px;">付属語</div>
+              <div style="margin-left:10px;">
+                <div class="tree-node node-katsuyo" style="font-size:13px; margin-bottom:4px;">活用がある → 助動詞</div>
+                <div style="margin-left:16px; font-size:13px; color:#922b21; line-height:2;">
+                  だ・です・ます・た・ない・れる・られる など
+                </div>
+              </div>
+              <div style="margin-left:10px; margin-top:8px;">
+                <div class="tree-node node-katsuyonai" style="font-size:13px; border-color:var(--purple); color:var(--purple); margin-bottom:4px;">活用がない → 助詞</div>
+                <div style="margin-left:16px; font-size:13px; color:var(--purple); line-height:2;">
+                  が・は・も・を・に・で・と・や・ば・て・から・けれど など
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="point-box" style="margin-top:14px;">
+        ● 品詞は全部で <strong>10種類</strong>（動詞・形容詞・形容動詞・名詞・副詞・連体詞・接続詞・感動詞・助動詞・助詞）<br>
+        ● 活用がある品詞：<strong>動詞・形容詞・形容動詞・助動詞</strong>の4種類<br>
+        ● 付属語の品詞：<strong>助動詞・助詞</strong>の2種類のみ
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 5. 練習問題 ===== -->
+  <div class="section">
+    <div class="section-head"><span class="sec-num">5</span> 練習問題</div>
+    <div class="section-body">
+
+      <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+      <div class="progress-label"><span id="progress-label">0 / 7 問完了</span></div>
+
+      <div id="challenge-overlay" class="challenge-overlay">
+        <p>「チャレンジ開始」をクリックして練習を始めましょう。</p>
+        <button class="btn btn-start" onclick="startChallenge()">チャレンジ開始！</button>
+      </div>
+
+      <div id="exercises" style="display:none;">
+
+        <!-- Q1 自立語の定義 -->
+        <div class="mondai-box">
+          <div class="mondai-head">問１　自立語の定義</div>
+          <div class="mondai-body">
+            <p style="font-size:14px; margin-bottom:8px;">「それだけで意味がわかり、文節をつくることができる単語」を何というか。</p>
+            <div class="choices" id="q1-ch">
+              <button class="c-btn" onclick="checkC(this,'q1','自立語','自立語')">自立語</button>
+              <button class="c-btn" onclick="checkC(this,'q1','付属語','自立語')">付属語</button>
+              <button class="c-btn" onclick="checkC(this,'q1','用言','自立語')">用言</button>
+              <button class="c-btn" onclick="checkC(this,'q1','体言','自立語')">体言</button>
+            </div>
+            <div id="fb1" class="fb"></div>
+            <div id="ks1" class="kaisetsu">
+              <div class="al">【答え】　自立語</div>
+              <p>「それだけで意味がわかり文節をつくることができる」のが自立語。<br>反対に「それだけでは意味をなさず、自立語の後につく」のが付属語です。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q2 付属語の定義 -->
+        <div class="mondai-box">
+          <div class="mondai-head">問２　付属語の種類</div>
+          <div class="mondai-body">
+            <p style="font-size:14px; margin-bottom:8px;">付属語には何種類の品詞があるか。また、その名前を答えよ。</p>
+            <div class="choices" id="q2-ch">
+              <button class="c-btn" onclick="checkC(this,'q2','2種類（助詞・助動詞）','2種類（助詞・助動詞）')">2種類（助詞・助動詞）</button>
+              <button class="c-btn" onclick="checkC(this,'q2','3種類（助詞・助動詞・動詞）','2種類（助詞・助動詞）')">3種類（助詞・助動詞・動詞）</button>
+              <button class="c-btn" onclick="checkC(this,'q2','1種類（助詞のみ）','2種類（助詞・助動詞）')">1種類（助詞のみ）</button>
+              <button class="c-btn" onclick="checkC(this,'q2','4種類','2種類（助詞・助動詞）')">4種類</button>
+            </div>
+            <div id="fb2" class="fb"></div>
+            <div id="ks2" class="kaisetsu">
+              <div class="al">【答え】　2種類（助詞・助動詞）</div>
+              <p>付属語の品詞は<strong>助詞</strong>（が・は・を・に・で など）と<strong>助動詞</strong>（た・ない・だ・です・ます など）の2種類だけです。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q3 活用する語を選ぶ -->
+        <div class="mondai-box">
+          <div class="mondai-head">問３　活用する語・しない語</div>
+          <div class="mondai-body">
+            <p style="font-size:14px; margin-bottom:8px;">次のうち、<strong>活用する語</strong>をすべて選びなさい。（複数選択可）</p>
+            <div class="q-sentence">読む　／　私　／　静かだ　／　東京　／　美しい　／　しかし</div>
+            <div class="choices" id="q3-ch">
+              <button class="c-btn multi3" onclick="toggleMulti3(this)">読む</button>
+              <button class="c-btn multi3" onclick="toggleMulti3(this)">私</button>
+              <button class="c-btn multi3" onclick="toggleMulti3(this)">静かだ</button>
+              <button class="c-btn multi3" onclick="toggleMulti3(this)">東京</button>
+              <button class="c-btn multi3" onclick="toggleMulti3(this)">美しい</button>
+              <button class="c-btn multi3" onclick="toggleMulti3(this)">しかし</button>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-check" onclick="checkQ3Multi()">答え合わせ</button>
+              <button class="btn btn-reset" onclick="resetMultiQ3()">お手本に戻す</button>
+            </div>
+            <div id="fb3" class="fb"></div>
+            <div id="ks3" class="kaisetsu">
+              <div class="al">【答え】　読む・静かだ・美しい</div>
+              <p>活用する語（形が変化する語）：<br>
+              「読む」→読ま・読み・読む・読め・読もう（動詞）<br>
+              「静かだ」→静かに・静かな・静かだ（形容動詞）<br>
+              「美しい」→美しく・美しい・美しければ（形容詞）<br>
+              「私・東京・しかし」は形が変化しないので活用しない語です。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q4 品詞の名前を当てる -->
+        <div class="mondai-box">
+          <div class="mondai-head">問４　品詞の名前</div>
+          <div class="mondai-body">
+            <p style="font-size:14px; margin-bottom:8px;">次の説明に当てはまる品詞名を選びなさい。</p>
+            <p style="font-size:14px; margin-bottom:6px;">「活用がなく、主語になれる自立語」の品詞名は？</p>
+            <div class="choices" id="q4-ch">
+              <button class="c-btn" onclick="checkC(this,'q4','動詞','名詞')">動詞</button>
+              <button class="c-btn" onclick="checkC(this,'q4','名詞','名詞')">名詞</button>
+              <button class="c-btn" onclick="checkC(this,'q4','副詞','名詞')">副詞</button>
+              <button class="c-btn" onclick="checkC(this,'q4','接続詞','名詞')">接続詞</button>
+            </div>
+            <div id="fb4" class="fb"></div>
+            <div id="ks4" class="kaisetsu">
+              <div class="al">【答え】　名詞（体言）</div>
+              <p>名詞は活用がなく、主語になることができる自立語です。<br>「体言」とも呼ばれます（例：木・東京・一本・ぼく）。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q5 副詞・連体詞・接続詞の区別 -->
+        <div class="mondai-box">
+          <div class="mondai-head">問５　副詞・連体詞・接続詞の区別</div>
+          <div class="mondai-body">
+            <p style="font-size:14px; margin-bottom:8px;">次の下線部の品詞名を選びなさい。</p>
+            <div class="q-sentence">「<u>あの</u>　木は　大切だ。」</div>
+            <p style="font-size:14px; margin-top:6px; margin-bottom:6px;">「あの」の品詞は？</p>
+            <div class="choices" id="q5-ch">
+              <button class="c-btn" onclick="checkC(this,'q5','副詞','連体詞')">副詞</button>
+              <button class="c-btn" onclick="checkC(this,'q5','連体詞','連体詞')">連体詞</button>
+              <button class="c-btn" onclick="checkC(this,'q5','接続詞','連体詞')">接続詞</button>
+              <button class="c-btn" onclick="checkC(this,'q5','感動詞','連体詞')">感動詞</button>
+            </div>
+            <div id="fb5" class="fb"></div>
+            <div id="ks5" class="kaisetsu">
+              <div class="al">【答え】　連体詞</div>
+              <p>「あの・この・その・どの・大きな」などは体言（名詞）を修飾する<strong>連体詞</strong>です。<br>
+              副詞は用言（動詞・形容詞・形容動詞）を修飾します（もっと・まだ・たぶん など）。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q6 助動詞を選ぶ -->
+        <div class="mondai-box">
+          <div class="mondai-head">問６　助動詞を見つけよう</div>
+          <div class="mondai-body">
+            <p style="font-size:14px; margin-bottom:8px;">次の文の中で<strong>助動詞</strong>にあたる語を選びなさい。</p>
+            <div class="q-sentence">「彼は　少し　離れた　ところに　いた。」</div>
+            <div class="choices" id="q6-ch">
+              <button class="c-btn" onclick="checkC(this,'q6','は','た')">は</button>
+              <button class="c-btn" onclick="checkC(this,'q6','た','た')">た</button>
+              <button class="c-btn" onclick="checkC(this,'q6','に','た')">に</button>
+              <button class="c-btn" onclick="checkC(this,'q6','ところ','た')">ところ</button>
+            </div>
+            <div id="fb6" class="fb"></div>
+            <div id="ks6" class="kaisetsu">
+              <div class="al">【答え】　た（助動詞）</div>
+              <p>「た」は過去を表す<strong>助動詞</strong>（活用がある付属語）です。<br>
+              「は」「に」は助詞（活用がない付属語）、「ところ」は名詞（自立語）です。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q7 品詞の総合問題 -->
+        <div class="mondai-box">
+          <div class="mondai-head">問７　品詞の総合確認</div>
+          <div class="mondai-body">
+            <p style="font-size:14px; margin-bottom:8px;">次の①〜④の単語の品詞として正しい組み合わせを選びなさい。</p>
+            <div class="q-sentence">
+              ①<u>急だ</u>　②<u>しかし</u>　③<u>まあ</u>　④<u>もっと</u>
+            </div>
+            <p style="font-size:14px; margin-top:6px; margin-bottom:8px;">ア．①形容動詞　②接続詞　③感動詞　④副詞<br>
+            イ．①形容詞　②副詞　③感動詞　④連体詞<br>
+            ウ．①形容動詞　②感動詞　③副詞　④接続詞<br>
+            エ．①動詞　②接続詞　③副詞　④感動詞</p>
+            <div class="choices" id="q7-ch">
+              <button class="c-btn" onclick="checkC(this,'q7','ア','ア')">ア</button>
+              <button class="c-btn" onclick="checkC(this,'q7','イ','ア')">イ</button>
+              <button class="c-btn" onclick="checkC(this,'q7','ウ','ア')">ウ</button>
+              <button class="c-btn" onclick="checkC(this,'q7','エ','ア')">エ</button>
+            </div>
+            <div id="fb7" class="fb"></div>
+            <div id="ks7" class="kaisetsu">
+              <div class="al">【答え】　ア</div>
+              <p>①「急だ」…言い切りが「だ」→ <strong>形容動詞</strong>（活用あり・自立語）<br>
+              ②「しかし」…文をつなぐ → <strong>接続詞</strong>（活用なし・自立語）<br>
+              ③「まあ」…感動・応答 → <strong>感動詞</strong>（活用なし・自立語）<br>
+              ④「もっと」…用言を修飾 → <strong>副詞</strong>（活用なし・自立語）</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- スコアボード -->
+        <div id="score-board" class="score-board">
+          <div id="score-emoji" style="font-size:32px;">🎉</div>
+          <div class="score-num" id="score-num">0 / 7</div>
+          <div id="score-msg" style="font-size:15px;margin-top:4px;">問正解</div>
+          <button class="btn btn-reset" style="margin-top:14px;" onclick="resetAll()">もう一度チャレンジ</button>
+        </div>
+
+      </div><!-- /exercises -->
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:10px;">
+    <button class="review-btn" id="review-btn" onclick="toggleReview()">☆ 復習リストに追加</button>
+  </div>
+
+  <div class="footer-nav">
+    <a href="kokubunpo3.html">◀ ③ 確認テスト</a>
+    <a href="#">📋 目次</a>
+    <a href="#">⑤ 動詞の活用 ▶</a>
+  </div>
+</div>
+
+<script>
+// ===== タイマー =====
+let timerRunning=false,timerStart=null,timerInterval=null;
+const timerEl=document.getElementById('timer');
+function startTimer(){
+  if(timerRunning)return;
+  timerRunning=true;timerStart=Date.now();
+  timerInterval=setInterval(()=>{
+    let e=Date.now()-timerStart;
+    let ms=Math.floor((e%1000)/100),s=Math.floor(e/1000)%60,m=Math.floor(e/60000);
+    timerEl.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+ms;
+  },100);
+}
+
+// ===== 穴埋め（クリックで表示）=====
+function reveal(blankId, ansId){
+  let blank=document.getElementById(blankId);
+  let ans=document.getElementById(ansId);
+  if(blank.classList.contains('revealed'))return;
+  blank.classList.add('revealed','pop');
+  blank.textContent='確認！';
+  ans.style.display='inline';
+}
+
+// ===== スコア管理 =====
+const scores={q1:null,q2:null,q3:null,q4:null,q5:null,q6:null,q7:null};
+const TOTAL=7;
+let doneset=new Set();
+
+function markDone(q,ok){
+  scores[q]=ok;
+  if(!doneset.has(q)) doneset.add(q);
+  updateProgress();
+  if(doneset.size>=TOTAL) showScore();
+}
+function updateProgress(){
+  let pct=Math.round(doneset.size/TOTAL*100);
+  document.getElementById('progress-bar').style.width=pct+'%';
+  document.getElementById('progress-label').textContent=doneset.size+' / '+TOTAL+' 問完了';
+}
+function showScore(){
+  let correct=Object.values(scores).filter(v=>v===true).length;
+  document.getElementById('score-num').textContent=correct+' / '+TOTAL;
+  let msg=correct>=6?'🏆 すばらしい！':correct>=4?'😊 よくできました！':'📖 解説を復習しよう！';
+  document.getElementById('score-msg').textContent=msg;
+  if(timerInterval)clearInterval(timerInterval);
+  document.getElementById('score-board').classList.add('show');
+  document.getElementById('score-board').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+// ===== チャレンジ開始 =====
+function startChallenge(){
+  document.getElementById('challenge-overlay').style.display='none';
+  document.getElementById('exercises').style.display='block';
+  startTimer();
+}
+
+// ===== 選択肢（単択）=====
+function checkC(btn,key,selected,correct){
+  let ch=document.getElementById(key+'-ch');
+  ch.querySelectorAll('.c-btn').forEach(b=>b.disabled=true);
+  let isOk=(selected===correct);
+  btn.classList.add(isOk?'ok':'ng');
+  if(!isOk) ch.querySelectorAll('.c-btn').forEach(b=>{
+    if(b.textContent.trim()===correct) b.classList.add('ok');
+  });
+  let fb=document.getElementById('fb'+key.replace('q',''));
+  let ks=document.getElementById('ks'+key.replace('q',''));
+  if(fb){fb.className='fb show '+(isOk?'ok':'ng');
+    fb.textContent=isOk?'✔ 正解！　「'+correct+'」です。':'✗ 不正解。答えは「'+correct+'」です。';}
+  if(ks) ks.classList.add('show');
+  markDone(key,isOk);
+}
+
+// ===== Q3 複数選択（活用する語）=====
+function toggleMulti3(btn){
+  if(btn.disabled)return;
+  if(btn.classList.contains('sel3')){
+    btn.classList.remove('sel3');
+    btn.style.background='';btn.style.color='';btn.style.borderColor='';
+  } else {
+    btn.classList.add('sel3');
+    btn.style.background='#1a5276';btn.style.color='#fff';btn.style.borderColor='#1a5276';
+  }
+}
+function checkQ3Multi(){
+  const correct=['読む','静かだ','美しい'];
+  let btns=document.querySelectorAll('#q3-ch .multi3');
+  let selected=[...btns].filter(b=>b.classList.contains('sel3')).map(b=>b.textContent.trim());
+  btns.forEach(b=>{b.disabled=true;b.classList.remove('sel3');b.style='';});
+  let allOk=correct.every(c=>selected.includes(c))&&selected.length===correct.length;
+  btns.forEach(b=>{
+    let t=b.textContent.trim();
+    if(correct.includes(t)) b.classList.add('ok');
+    else if(selected.includes(t)) b.classList.add('ng');
+  });
+  let fb=document.getElementById('fb3');
+  let ks=document.getElementById('ks3');
+  fb.className='fb show '+(allOk?'ok':'ng');
+  fb.textContent=allOk?'✔ 正解！　読む・静かだ・美しい（活用する語）':'✗ 惜しい！活用する語（形が変わる語）を選ぼう。';
+  ks.classList.add('show');
+  markDone('q3',allOk);
+}
+function resetMultiQ3(){
+  let btns=document.querySelectorAll('#q3-ch .multi3');
+  btns.forEach(b=>{b.disabled=false;b.classList.remove('ok','ng','sel3');b.style='';});
+  document.getElementById('fb3').className='fb';
+  document.getElementById('ks3').classList.remove('show');
+  scores.q3=null;doneset.delete('q3');updateProgress();
+}
+
+// ===== リセット全体 =====
+function resetAll(){
+  Object.keys(scores).forEach(k=>scores[k]=null);
+  doneset.clear();updateProgress();
+  document.getElementById('score-board').classList.remove('show');
+  for(let i=1;i<=TOTAL;i++){
+    let ch=document.getElementById('q'+i+'-ch');
+    if(ch) ch.querySelectorAll('.c-btn').forEach(b=>{b.disabled=false;b.classList.remove('ok','ng');b.style='';});
+    let fb=document.getElementById('fb'+i);
+    let ks=document.getElementById('ks'+i);
+    if(fb) fb.className='fb';
+    if(ks) ks.classList.remove('show');
+  }
+  resetMultiQ3();
+  timerRunning=false;timerEl.textContent='00:00.0';
+  if(timerInterval)clearInterval(timerInterval);
+  document.getElementById('challenge-overlay').style.display='block';
+  document.getElementById('exercises').style.display='none';
+}
+
+// ===== 復習リスト =====
+function toggleReview(){
+  let btn=document.getElementById('review-btn');
+  if(btn.classList.contains('added')){
+    btn.classList.remove('added');btn.textContent='☆ 復習リストに追加';
+    try{localStorage.removeItem('review_kokubunpo4');}catch(e){}
+  } else {
+    btn.classList.add('added');btn.textContent='★ 復習リストに登録済み';
+    try{localStorage.setItem('review_kokubunpo4','1');}catch(e){}
+  }
+}
+try{
+  if(localStorage.getItem('review_kokubunpo4')){
+    let btn=document.getElementById('review-btn');
+    btn.classList.add('added');btn.textContent='★ 復習リストに登録済み';
+  }
+}catch(e){}
+</script>
+</body>
+</html>

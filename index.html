@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国文法プログラム 目次</title>
+<style>
+  :root {
+    --main:    #1a5276;
+    --accent:  #e8820c;
+    --green:   #3aaa35;
+    --gray:    #8e9eab;
+    --bg:      #f0f4f8;
+    --card:    #ffffff;
+    --border:  #d5d8dc;
+    --text:    #2c3e50;
+    --light:   #eaf0fb;
+    --radius:  10px;
+    --shadow:  0 3px 12px rgba(0,0,0,0.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Meiryo",sans-serif;
+    background:var(--bg);color:var(--text);
+    font-size:15px;line-height:1.7;
+    min-height:100vh;
+  }
+
+  /* ── ヘッダー ── */
+  .site-header{
+    background:var(--main);
+    color:#fff;
+    padding:18px 20px 14px;
+    text-align:center;
+  }
+  .site-header h1{
+    font-size:22px;
+    font-weight:bold;
+    letter-spacing:0.06em;
+    margin-bottom:4px;
+  }
+  .site-header p{font-size:13px;color:#acd;margin-top:2px;}
+
+  /* ── 統計バー ── */
+  .stats-bar{
+    background:#154360;
+    color:#fff;
+    display:flex;justify-content:center;
+    gap:32px;flex-wrap:wrap;
+    padding:10px 20px;
+    font-size:13px;
+  }
+  .stat-item{text-align:center;}
+  .stat-num{font-size:22px;font-weight:bold;display:block;}
+
+  /* ── 進捗バー ── */
+  .progress-section{
+    background:#fff;
+    border-bottom:1px solid var(--border);
+    padding:12px 20px;
+    max-width:820px;margin:0 auto;
+  }
+  .progress-label-row{
+    display:flex;justify-content:space-between;
+    font-size:13px;color:#666;margin-bottom:6px;
+  }
+  .progress-outer{background:#e0e0e0;border-radius:8px;height:12px;}
+  .progress-inner{
+    background:linear-gradient(90deg,#3aaa35,#1a8a2a);
+    border-radius:8px;height:12px;
+    width:0%;transition:width 0.8s ease;
+  }
+
+  /* ── コンテナ ── */
+  .container{
+    max-width:820px;margin:0 auto;
+    padding:20px 14px 50px;
+  }
+
+  /* ── 凡例 ── */
+  .legend{
+    display:flex;flex-wrap:wrap;gap:10px;
+    margin-bottom:16px;font-size:13px;
+    align-items:center;
+  }
+  .legend-item{display:flex;align-items:center;gap:5px;}
+  .dot{
+    width:13px;height:13px;border-radius:50%;
+    flex-shrink:0;
+  }
+  .dot-none   {background:#e0e0e0;}
+  .dot-once   {background:#f39c12;}
+  .dot-done   {background:#3aaa35;}
+
+  /* ── 章タイトル ── */
+  .chapter-title{
+    font-size:16px;font-weight:bold;
+    color:var(--main);
+    border-left:5px solid var(--main);
+    padding:5px 12px;
+    margin:24px 0 12px;
+    background:var(--light);
+    border-radius:0 6px 6px 0;
+  }
+
+  /* ── カードグリッド ── */
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));
+    gap:14px;
+    margin-bottom:8px;
+  }
+
+  /* ── 各カード ── */
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    display:flex;flex-direction:column;
+    overflow:hidden;
+    transition:transform 0.18s, box-shadow 0.18s;
+    position:relative;
+  }
+  .card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 6px 18px rgba(0,0,0,0.13);
+  }
+  .card-badge{
+    position:absolute;top:10px;right:10px;
+    font-size:11px;font-weight:bold;
+    border-radius:10px;padding:2px 9px;color:#fff;
+  }
+  .badge-setsumeï{background:#1a5276;}
+  .badge-enshu{background:#e8820c;}
+  .badge-kakunin{background:#3aaa35;}
+  .badge-lock{background:#aaa;}
+
+  .card-num{
+    background:var(--main);color:#fff;
+    font-size:13px;font-weight:bold;
+    padding:6px 14px;
+    display:flex;align-items:center;gap:6px;
+  }
+  .card-num .circle{
+    background:rgba(255,255,255,0.25);
+    border-radius:50%;width:22px;height:22px;
+    display:inline-flex;align-items:center;
+    justify-content:center;font-size:12px;
+    flex-shrink:0;
+  }
+
+  .card-body{
+    padding:12px 14px 8px;
+    flex:1;
+  }
+  .card-body h3{
+    font-size:15px;color:var(--text);
+    margin-bottom:4px;font-weight:bold;
+  }
+  .card-body p{
+    font-size:12px;color:#777;
+    line-height:1.6;
+  }
+
+  .card-tags{
+    display:flex;flex-wrap:wrap;gap:5px;
+    padding:0 14px 10px;
+  }
+  .tag{
+    font-size:11px;border-radius:10px;
+    padding:2px 8px;border:1px solid var(--border);
+    color:#555;background:#f4f6f7;
+  }
+
+  .card-footer{
+    border-top:1px solid var(--border);
+    padding:10px 14px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .status-dot{
+    width:10px;height:10px;border-radius:50%;
+    background:#e0e0e0;flex-shrink:0;
+  }
+  .status-dot.once{background:#f39c12;}
+  .status-dot.done{background:#3aaa35;}
+
+  /* 開くボタン */
+  .open-btn{
+    background:var(--main);color:#fff;
+    border:none;border-radius:20px;
+    padding:6px 18px;font-size:13px;
+    font-weight:bold;font-family:inherit;
+    cursor:pointer;text-decoration:none;
+    display:inline-block;
+    transition:background 0.18s;
+  }
+  .open-btn:hover{background:#154360;}
+  .open-btn.locked{background:#aaa;cursor:not-allowed;pointer-events:none;}
+
+  /* 準備中 */
+  .card.coming-soon{opacity:0.65;}
+  .card.coming-soon .card-num{background:#999;}
+
+  /* ── 復習リスト ── */
+  .review-section{
+    background:var(--card);
+    border:2px solid var(--accent);
+    border-radius:var(--radius);
+    padding:14px 16px;
+    margin-bottom:24px;
+  }
+  .review-section h2{
+    font-size:15px;color:var(--accent);
+    font-weight:bold;margin-bottom:8px;
+  }
+  .review-list{
+    display:flex;flex-wrap:wrap;gap:8px;
+    font-size:13px;
+  }
+  .review-tag{
+    background:#fef3e7;
+    border:1px solid var(--accent);
+    border-radius:16px;
+    padding:3px 12px;color:var(--accent);
+    font-weight:bold;cursor:pointer;
+    text-decoration:none;
+    transition:all 0.18s;
+  }
+  .review-tag:hover{background:var(--accent);color:#fff;}
+  .review-empty{color:#aaa;font-size:13px;}
+
+  /* ── フッター ── */
+  .site-footer{
+    background:var(--main);color:#acd;
+    text-align:center;font-size:12px;
+    padding:14px;margin-top:30px;
+  }
+
+  /* ── リセットボタン ── */
+  .reset-link{
+    display:block;text-align:center;
+    color:#aaa;font-size:12px;
+    margin-top:16px;cursor:pointer;
+    text-decoration:underline;
+  }
+  .reset-link:hover{color:#e74c3c;}
+
+  @media(max-width:500px){
+    .stats-bar{gap:18px;}
+    .site-header h1{font-size:18px;}
+    .cards{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ── ヘッダー ── -->
+<header class="site-header">
+  <h1>📝 中学国文法プログラム</h1>
+  <p>第１章〜第４章　文節・品詞・用言・助動詞・助詞</p>
+</header>
+
+<!-- ── 統計バー ── -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num" id="stat-total">12</span>
+    総ページ数
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" id="stat-done">0</span>
+    学習済み
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" id="stat-review">0</span>
+    復習リスト
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ── 進捗バー ── -->
+  <div style="margin-bottom:16px;">
+    <div class="progress-label-row">
+      <span>学習進捗</span>
+      <span id="progress-pct">0% 完了</span>
+    </div>
+    <div class="progress-outer">
+      <div class="progress-inner" id="progress-inner"></div>
+    </div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:#888;">
+      <span><span class="dot dot-none" style="display:inline-block;vertical-align:middle;margin-right:3px;"></span>未学習</span>
+      <span><span class="dot dot-once" style="display:inline-block;vertical-align:middle;margin-right:3px;"></span>学習済み（1〜2回）</span>
+      <span><span class="dot dot-done" style="display:inline-block;vertical-align:middle;margin-right:3px;"></span>しっかり学習（3回以上）</span>
+    </div>
+  </div>
+
+  <!-- ── 復習リスト ── -->
+  <div class="review-section">
+    <h2>⭐ 復習リスト　— もう一度やりたい単元</h2>
+    <div class="review-list" id="review-list">
+      <span class="review-empty">復習リストは空です。各ページの「☆ 復習リストに追加」で追加できます。</span>
+    </div>
+  </div>
+
+  <!-- ═════════ 第１章 ═════════ -->
+  <div class="chapter-title">📖 第１章　文節と品詞</div>
+  <div class="cards">
+
+    <!-- ① -->
+    <div class="card" id="card-kokubunpo1">
+      <span class="card-badge badge-setsumeï">説明</span>
+      <div class="card-num">
+        <span class="circle">①</span>文節とは
+      </div>
+      <div class="card-body">
+        <h3>文節とは・文節の区切り方</h3>
+        <p>「ネ」「ヨ」で区切る方法、補助動詞の文節、入試問題で練習</p>
+      </div>
+      <div class="card-tags">
+        <span class="tag">文節分け</span>
+        <span class="tag">ネ・ヨ</span>
+        <span class="tag">補助動詞</span>
+      </div>
+      <div class="card-footer">
+        <div class="status-dot" id="dot-kokubunpo1"></div>
+        <a href="kokubunpo1.html" class="open-btn" onclick="markVisit('kokubunpo1')">開く →</a>
+      </div>
+    </div>
+
+    <!-- ② -->
+    <div class="card" id="card-kokubunpo2">
+      <span class="card-badge badge-setsumeï">説明</span>
+      <div class="card-num">
+        <span class="circle">②</span>文節のつながり
+      </div>
+      <div class="card-body">
+        <h3>文節と文節の関係</h3>
+        <p>主語・述語、修飾・被修飾、並立、補助、連用修飾、連体修飾の６パターン</p>
+      </div>
+      <div class="card-tags">
+        <span class="tag">連用修飾</span>
+        <span class="tag">連体修飾</span>
+        <span class="tag">並立</span>
+        <span class="tag">補助</span>
+      </div>
+      <div class="card-footer">
+        <div class="status-dot" id="dot-kokubunpo2"></div>
+        <a href="kokubunpo2.html" class="open-btn" onclick="markVisit('kokubunpo2')">開く →</a>
+      </div>
+    </div>
+
+    <!-- ③ 確認テスト -->
+    <div class="card" id="card-kokubunpo3">
+      <span class="card-badge badge-kakunin">確認</span>
+      <div class="card-num" style="background:#117a65;">
+        <span class="circle">③</span>確認テスト
+      </div>
+      <div class="card-body">
+        <h3>文節分け・つながりの確認テスト</h3>
+        <p>①②の内容を入試問題で総確認。全8問・進捗バー付き</p>
+      </div>
+      <div class="card-tags">
+        <span class="tag">石川県</span>
+        <span class="tag">福井県</span>
+        <span class="tag">香川県</span>
+        <span class="tag">千葉県</span>
+      </div>
+      <div class="card-footer">
+        <div class="status-dot" id="dot-kokubunpo3"></div>
+        <a href="kokubunpo3.html" class="open-btn" onclick="markVisit('kokubunpo3')">開く →</a>
+      </div>
+    </div>
+
+    <!-- ④ 品詞 -->
+    <div class="card" id="card-kokubunpo4">
+      <span class="card-badge badge-setsumeï">説明</span>
+      <div class="card-num">
+        <span class="circle">④</span>品詞・自立語と付属語
+      </div>
+      <div class="card-body">
+        <h3>品詞の分類・活用する語としない語</h3>
+        <p>自立語・付属語・用言・体言・10品詞の分類図と練習7問</p>
+      </div>
+      <div class="card-tags">
+        <span class="tag">自立語</span>
+        <span class="tag">付属語</span>
+        <span class="tag">用言・体言</span>
+        <span class="tag">10品詞</span>
+      </div>
+      <div class="card-footer">
+        <div class="status-dot" id="dot-kokubunpo4"></div>
+        <a href="kokubunpo4.html" class="open-btn" onclick="markVisit('kokubunpo4')">開く →</a>
+      </div>
+    </div>
+
+  </div><!-- /cards ch1 -->
+
+  <!-- ═════════ 第２章 ═════════ -->
+  <div class="chapter-title">📖 第２章　自立語（用言）― 動詞・形容詞・形容動詞</div>
+  <div class="cards">
+
+    <!-- ⑤ 動詞の活用① -->
+    <div class="card coming-soon" id="card-kokubunpo5">
+      <span class="card-badge badge-lock">準備中</span>
+      <div class="card-num" style="background:#999;">
+        <span class="circle">⑤</span>動詞の活用①
+      </div>
+      <div class="card-body">
+        <h3>動詞の活用形・活用の種類</h3>
+        <p>未然・連用・終止・連体・仮定・命令形の識別。五段・上一段・下一段活用</p>
+      </div>
+      <div class="card-tags">
+        <span class="tag">ミレシレカメ</span>
+        <span class="tag">五段活用</span>
+        <span class="tag">上一段</span>
+        <span class="tag">下一段</span>
+      </div>
+      <div class="card-footer">
+        <div class="status-dot"></div>
+        <span class="open-btn locked">準備中</span>
+      </div>
+    </div>
+
+    <!-- ⑥ 動詞の活用② -->
+    <div class="card coming-soon" id="card-kokubunpo6">
+      <span class="card-badge badge-lock">準備中</span>
+      <div class="card-num" style="background:#999;">
+        <span class="circle">⑥</span>動詞の活用②
+      </div>
+      <div class="card-body">
+        <h3>カ変・サ変・活用形の識別・音便</h3>
+        <p>カ行変格・サ行変格、可能動詞・ラ抜き言葉、撥音便・促音便・イ音便</p>
+      </div>
+      <div class="card-tags">
+        <span class="tag">カ変・サ変</span>
+        <span class="tag">可能動詞</span>
+        <span class="tag">ラ抜き</span>
+        <span class="tag">音便</span>
+      </div>
+      <div class="card-footer">
+        <div class="status-dot"></div>
+        <span class="open-btn locked">準備中</span>
+      </div>
+    </div>
+
+    <!-- ⑦ 形容詞 -->
+    <div class="card coming-soon" id="card-kokubunpo7">
+      <span class="card-badge badge-lock">準備中</span>
+      <div class="card-num" style="background:#999;">
+        <span class="circle">⑦</span>形容詞・形容動詞
+      </div>
+      <div class="card-body">
+        <h3>形容詞・形容動詞の活用と識別</h3>
+        <p>「かろ・かっ・く・い・けれ」の活用表、形容動詞「だろ・だっ・に・で・だ・な・なら」</p>
+      </div>
+      <div class="card-tags">
+        <span class="tag">形容詞</span>
+        <span class="tag">形容動詞</span>
+        <span class="tag">活用形識別</span>
+      </div>
+      <div class="card-footer">
+        <div class="status-dot"></div>
+        <span class="open-btn locked">準備中</span>
+      </div>
+    </div>
+
+  </div><!-- /cards ch2 -->
+
+  <!-- ═════════ 第３章 ═════════ -->
+  <div class="chapter-title">📖 第３章　自立語（体言・その他）― 名詞・副詞・連体詞・接続詞・感動詞</div>
+  <div class="cards">
+
+    <!-- ⑧ 名詞 -->
+    <div class="card coming-soon">
+      <span class="card-badge badge-lock">準備中</span>
+      <div class="card-num" style="background:#999;">
+        <span class="circle">⑧</span>名詞・代名詞
+      </div>
+      <div class="card-body">
+        <h3>名詞の種類・形式名詞</h3>
+        <p>普通名詞・固有名詞・数詞・代名詞・形式名詞（こと・もの・はず・うち）</p>
+      </div>
+      <div class="card-tags">
+        <span class="tag">体言</span>
+        <span class="tag">形式名詞</span>
+      </div>
+      <div class="card-footer">
+        <div class="status-dot"></div>
+        <span class="open-btn locked">準備中</span>
+      </div>
+    </div>
+
+    <!-- ⑨ 副詞・連体詞・接続詞・感動詞 -->
+    <div class="card coming-soon">
+      <span class="card-badge badge-lock">準備中</span>
+      <div class="card-num" style="background:#999;">
+        <span class="circle">⑨</span>副詞・連体詞・接続詞・感動詞
+      </div>
+      <div class="card-body">
+        <h3>活用しない自立語の品詞識別</h3>
+        <p>状態・程度・叙述の副詞、連体詞の形式（の・が・な・た・る型）、接続詞の種類</p>
+      </div>
+      <div class="card-tags">
+        <span class="tag">副詞</span>
+        <span class="tag">連体詞</span>
+        <span class="tag">接続詞</span>
+        <span class="tag">感動詞</span>
+      </div>
+      <div class="card-footer">
+        <div class="status-dot"></div>
+        <span class="open-btn locked">準備中</span>
+      </div>
+    </div>
+
+  </div><!-- /cards ch3 -->
+
+  <!-- ═════════ 第４章 ═════════ -->
+  <div class="chapter-title">📖 第４章　助動詞・助詞</div>
+  <div class="cards">
+
+    <!-- ⑩ 助動詞 -->
+    <div class="card coming-soon">
+      <span class="card-badge badge-lock">準備中</span>
+      <div class="card-num" style="background:#999;">
+        <span class="circle">⑩</span>助動詞の識別
+      </div>
+      <div class="card-body">
+        <h3>れる・ない・ようだ・そうだ・らしい</h3>
+        <p>受身・可能・自発・尊敬の識別。「ない」の助動詞と形容詞の区別。伝聞と様態など</p>
+      </div>
+      <div class="card-tags">
+        <span class="tag">れる・られる</span>
+        <span class="tag">ない識別</span>
+        <span class="tag">ようだ</span>
+        <span class="tag">そうだ・らしい</span>
+      </div>
+      <div class="card-footer">
+        <div class="status-dot"></div>
+        <span class="open-btn locked">準備中</span>
+      </div>
+    </div>
+
+    <!-- ⑪ 助詞 -->
+    <div class="card coming-soon">
+      <span class="card-badge badge-lock">準備中</span>
+      <div class="card-num" style="background:#999;">
+        <span class="circle">⑪</span>助詞の識別
+      </div>
+      <div class="card-body">
+        <h3>格助詞・接続助詞・副助詞・終助詞</h3>
+        <p>格助詞の暗記法「戸よりのオニが部屋から出」。「の」の識別（主格・連体修飾・体言代用）</p>
+      </div>
+      <div class="card-tags">
+        <span class="tag">格助詞</span>
+        <span class="tag">「の」の識別</span>
+        <span class="tag">接続助詞</span>
+      </div>
+      <div class="card-footer">
+        <div class="status-dot"></div>
+        <span class="open-btn locked">準備中</span>
+      </div>
+    </div>
+
+    <!-- ⑫ 総合確認テスト -->
+    <div class="card coming-soon">
+      <span class="card-badge badge-lock">準備中</span>
+      <div class="card-num" style="background:#999;">
+        <span class="circle">⑫</span>総合確認テスト
+      </div>
+      <div class="card-body">
+        <h3>第１〜４章　総合入試問題</h3>
+        <p>全章を横断した入試問題演習。品詞識別・活用形・助動詞・助詞の総合チェック</p>
+      </div>
+      <div class="card-tags">
+        <span class="tag">総合</span>
+        <span class="tag">入試問題</span>
+      </div>
+      <div class="card-footer">
+        <div class="status-dot"></div>
+        <span class="open-btn locked">準備中</span>
+      </div>
+    </div>
+
+  </div><!-- /cards ch4 -->
+
+  <a class="reset-link" onclick="resetAll()">🗑 学習記録をすべてリセット</a>
+
+</div><!-- /container -->
+
+<footer class="site-footer">
+  国文法プログラム &copy; 2025　中学国語学習教材
+</footer>
+
+<script>
+// ===== ページキー一覧 =====
+const PAGES = [
+  { key:'kokubunpo1', title:'① 文節とは',         url:'kokubunpo1.html' },
+  { key:'kokubunpo2', title:'② 文節のつながり',     url:'kokubunpo2.html' },
+  { key:'kokubunpo3', title:'③ 確認テスト',        url:'kokubunpo3.html' },
+  { key:'kokubunpo4', title:'④ 品詞・自立語',       url:'kokubunpo4.html' },
+];
+const TOTAL = 12; // 全12ページ（準備中含む）
+
+// ===== 訪問記録 =====
+function getVisits(){
+  try{ return JSON.parse(localStorage.getItem('kokubun_visits')||'{}'); }
+  catch(e){ return {}; }
+}
+function saveVisits(v){
+  try{ localStorage.setItem('kokubun_visits', JSON.stringify(v)); }catch(e){}
+}
+function markVisit(key){
+  let v = getVisits();
+  v[key] = (v[key]||0) + 1;
+  saveVisits(v);
+}
+
+// ===== 復習リスト =====
+function getReview(){
+  let keys = [];
+  PAGES.forEach(p=>{
+    try{
+      if(localStorage.getItem('review_'+p.key)) keys.push(p.key);
+    }catch(e){}
+  });
+  return keys;
+}
+
+// ===== UI更新 =====
+function updateUI(){
+  let visits = getVisits();
+  let reviewKeys = getReview();
+
+  // ドット色
+  PAGES.forEach(p=>{
+    let cnt = visits[p.key]||0;
+    let dot = document.getElementById('dot-'+p.key);
+    if(!dot) return;
+    dot.className = 'status-dot' + (cnt>=3?' done': cnt>=1?' once':'');
+  });
+
+  // 統計
+  let doneCnt = PAGES.filter(p=>(visits[p.key]||0)>=1).length;
+  document.getElementById('stat-done').textContent = doneCnt;
+  document.getElementById('stat-review').textContent = reviewKeys.length;
+
+  // 進捗バー（学習済みページ数 / 全ページ）
+  let pct = Math.round(doneCnt / TOTAL * 100);
+  document.getElementById('progress-inner').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '% 完了';
+
+  // 復習リスト
+  let rl = document.getElementById('review-list');
+  if(reviewKeys.length===0){
+    rl.innerHTML = '<span class="review-empty">復習リストは空です。各ページの「☆ 復習リストに追加」で追加できます。</span>';
+  } else {
+    rl.innerHTML = reviewKeys.map(key=>{
+      let p = PAGES.find(x=>x.key===key);
+      if(!p) return '';
+      return `<a class="review-tag" href="${p.url}" onclick="markVisit('${p.key}')">${p.title}</a>`;
+    }).join('');
+  }
+}
+
+// ===== リセット =====
+function resetAll(){
+  if(!confirm('学習記録をすべてリセットしますか？')) return;
+  try{
+    localStorage.removeItem('kokubun_visits');
+    PAGES.forEach(p=>localStorage.removeItem('review_'+p.key));
+  }catch(e){}
+  updateUI();
+}
+
+// ===== 初期化 =====
+updateUI();
+</script>
+</body>
+</html>
