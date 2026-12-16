@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国文法：⑫ 総合確認テスト</title>
+<style>
+:root{--main:#1a5276;--accent:#e74c3c;--accent2:#f39c12;--green:#1e8449;--bg:#fafafa;--card:#fff;--border:#d5d8dc;--text:#2c3e50;--light:#eaf0fb;--hint:#fef9e7;--correct:#d5f5e3;--wrong:#fadbd8;--radius:8px;--shadow:0 2px 8px rgba(0,0,0,.10);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Hiragino Kaku Gothic ProN","Meiryo",sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.75;}
+.top-nav{background:var(--main);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;font-size:13px;flex-wrap:wrap;gap:6px;}
+.top-nav a{color:#cde;text-decoration:none;}.top-nav a:hover{text-decoration:underline;}
+.nav-links{display:flex;gap:10px;align-items:center;}
+.timer-box{background:rgba(255,255,255,.15);border-radius:4px;padding:3px 10px;font-size:13px;font-variant-numeric:tabular-nums;}
+.container{max-width:820px;margin:0 auto;padding:18px 14px 50px;}
+h1.page-title{font-size:20px;color:var(--main);border-left:5px solid var(--main);padding:4px 12px;margin-bottom:18px;}
+.section{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:22px;overflow:hidden;}
+.section-head{background:var(--main);color:#fff;font-size:14px;font-weight:bold;padding:8px 14px;display:flex;align-items:center;gap:8px;}
+.sec-num{background:rgba(255,255,255,.25);border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.section-body{padding:16px;}
+.important-box{background:#fdf2e9;border:2px solid var(--accent2);border-radius:var(--radius);padding:12px 16px;margin:10px 0;}
+.important-box .label{font-weight:bold;color:var(--accent2);font-size:13px;margin-bottom:4px;}
+.point-box{background:var(--light);border-left:4px solid var(--main);border-radius:0 var(--radius) var(--radius) 0;padding:10px 14px;margin:10px 0;font-size:14px;}
+.point-box strong{color:var(--accent);}
+.miss-box{background:#fef9e7;border:2px solid #f1c40f;border-radius:var(--radius);padding:12px 16px;margin:10px 0;}
+.miss-box .label{font-weight:bold;color:#b7950b;font-size:14px;margin-bottom:6px;}
+.katsuyo-wrap{overflow-x:auto;margin:10px 0;}
+table.kt{border-collapse:collapse;font-size:14px;min-width:340px;width:100%;}
+table.kt th{background:var(--main);color:#fff;padding:7px 10px;border:1px solid #888;text-align:center;white-space:nowrap;}
+table.kt td{padding:6px 10px;border:1px solid #ccc;text-align:center;vertical-align:middle;}
+table.kt tr:nth-child(even) td{background:#f4f6f7;}
+table.kt td.form{font-weight:bold;color:var(--main);background:#eaf0fb;}
+table.kt td.connect{font-size:12px;color:#666;background:#f9f9f9;text-align:left;}
+.blank-cell{display:inline-block;min-width:44px;border-bottom:2px solid var(--main);background:#eaf0fb;border-radius:3px;padding:1px 4px;cursor:pointer;text-align:center;font-weight:bold;color:var(--main);user-select:none;transition:background .2s;}
+.blank-cell:hover{background:#d0e8f8;}
+.blank-cell.revealed{background:var(--correct);color:var(--green);border-color:var(--green);}
+.mondai-box{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:18px;overflow:hidden;}
+.mondai-head{background:#e8f6f3;padding:8px 14px;font-size:14px;font-weight:bold;color:#1a5276;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.pref-tag{font-size:11px;font-weight:normal;color:#fff;background:#7f8c8d;border-radius:8px;padding:1px 8px;}
+.mondai-body{padding:13px 14px;}
+.q-sentence{font-size:16px;line-height:2.2;background:#f4f6f7;padding:10px 14px;border-radius:6px;margin-bottom:10px;letter-spacing:.05em;}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.c-btn{background:#eaf0fb;border:2px solid var(--main);border-radius:20px;padding:6px 18px;font-size:14px;cursor:pointer;font-family:inherit;transition:all .2s;color:var(--main);font-weight:bold;}
+.c-btn:hover{background:var(--main);color:#fff;}
+.c-btn.ok{background:var(--correct);border-color:var(--green);color:var(--green);}
+.c-btn.ng{background:var(--wrong);border-color:var(--accent);color:var(--accent);}
+.c-btn:disabled{opacity:.6;cursor:not-allowed;}
+.fb{margin-top:10px;padding:8px 14px;border-radius:var(--radius);font-size:14px;display:none;}
+.fb.show{display:block;}.fb.ok{background:var(--correct);color:var(--green);}.fb.ng{background:var(--wrong);color:var(--accent);}
+.kaisetsu{background:#f9f9f9;border-top:2px dashed var(--accent2);padding:12px 14px;font-size:14px;display:none;}
+.kaisetsu.show{display:block;}
+.kaisetsu .al{font-weight:bold;color:var(--main);margin-bottom:4px;}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+.btn{padding:10px 26px;border-radius:6px;border:none;font-size:15px;font-family:inherit;font-weight:bold;cursor:pointer;transition:all .18s;}
+.btn-start{background:#e8820c;color:#fff;}.btn-start:hover{background:#c96e08;}
+.btn-check{background:#3aaa35;color:#fff;}.btn-check:hover{background:#2d8a29;}
+.btn-reset{background:#8e9eab;color:#fff;}.btn-reset:hover{background:#738290;}
+.btn-hint{background:var(--hint);color:#7d6608;border:1px solid var(--accent2);border-radius:6px;}.btn-hint:hover{background:#fdebd0;}
+.challenge-overlay{background:rgba(250,250,250,.97);border:2px dashed var(--border);border-radius:var(--radius);text-align:center;padding:24px;margin-top:6px;}
+.challenge-overlay p{color:#888;margin-bottom:14px;}
+.score-board{background:var(--main);color:#fff;border-radius:var(--radius);padding:20px;text-align:center;margin-top:20px;display:none;}
+.score-board.show{display:block;}
+.score-num{font-size:40px;font-weight:bold;}
+.review-btn{background:#fff;border:2px solid var(--accent2);color:var(--accent2);border-radius:24px;padding:8px 20px;font-size:14px;font-weight:bold;cursor:pointer;font-family:inherit;margin-top:10px;transition:all .2s;}
+.review-btn:hover{background:var(--accent2);color:#fff;}.review-btn.added{background:var(--accent2);color:#fff;}
+.footer-nav{background:#eaf0fb;border-top:1px solid var(--border);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:30px;}
+.footer-nav a{color:var(--main);text-decoration:none;font-size:14px;font-weight:bold;padding:6px 14px;border:2px solid var(--main);border-radius:20px;transition:all .2s;}
+.footer-nav a:hover{background:var(--main);color:#fff;}
+.progress-wrap{background:#e0e0e0;border-radius:8px;height:10px;margin:12px 0 4px;}
+.progress-bar{background:var(--main);border-radius:8px;height:10px;width:0%;transition:width .5s;}
+.progress-label{font-size:12px;color:#888;text-align:right;}
+.badge{display:inline-block;font-size:12px;font-weight:bold;border-radius:10px;padding:2px 10px;color:#fff;vertical-align:middle;}
+.badge-blue{background:var(--main);}.badge-green{background:#117a65;}.badge-purple{background:#6c3483;}.badge-red{background:#922b21;}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+.pop{animation:pop .3s ease;}
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <div class="nav-links">
+    <a href="kokubunpo11.html">◀ ⑪ 助詞</a>
+    <a href="index.html">📋 目次</a>
+    <a href="index.html">📋 目次</a>
+  </div>
+  <div class="timer-box">TIME: <span id="timer">00:00.0</span></div>
+</nav>
+<div class="container">
+<h1 class="page-title">📝 国文法　⑫　総合確認テスト</h1>
+
+<div class="section">
+  <div class="section-head"><span class="sec-num">★</span> テスト前チェック</div>
+  <div class="section-body">
+    <div class="point-box">
+      <strong>文節分け</strong>：「ネ・ヨ」で区切る。補助動詞は前の文節と別。<br>
+      <strong>活用の種類識別</strong>：「ない」をつけてア→五段、イ→上一段、エ→下一段。カ変は「来る」、サ変は「する」。<br>
+      <strong>活用形識別</strong>：続く語で判断（ないよう→未然、ますてた→連用、体言→連体、ば→仮定）。<br>
+      <strong>形容詞・形容動詞</strong>：〜い→形容詞、〜だ→形容動詞。連体形は形容動詞が「な」。<br>
+      <strong>れる・ない・ようだ・そうだ・らしい</strong>の識別は意味で判断。<br>
+      <strong>格助詞</strong>：戸よりのオニが部屋から出。「の」の識別（主格・連体修飾・体言代用）。
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-head"><span class="sec-num">📋</span> 総合確認テスト（全10問）</div>
+  <div class="section-body">
+    <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+    <div class="progress-label"><span id="progress-label">0 / 10 問完了</span></div>
+    <div id="challenge-overlay" class="challenge-overlay">
+      <p>「チャレンジ開始」をクリックして総合テストを始めましょう。</p>
+      <button class="btn btn-start" onclick="startChallenge()">チャレンジ開始！</button>
+    </div>
+    <div id="exercises" style="display:none;">
+
+      <div class="mondai-box"><div class="mondai-head">問１　文節の数<span class="pref-tag">大分県改題</span></div><div class="mondai-body">
+        <div class="q-sentence">生涯を貫く一つの資質となるだろう。</div>
+        <p style="font-size:14px;margin-bottom:8px;">この文の文節の数はいくつか。</p>
+        <div class="choices" id="q1-ch">
+          <button class="c-btn" onclick="cc(this,'q1','4文節','5文節')">4文節</button>
+          <button class="c-btn" onclick="cc(this,'q1','5文節','5文節')">5文節</button>
+          <button class="c-btn" onclick="cc(this,'q1','6文節','5文節')">6文節</button>
+          <button class="c-btn" onclick="cc(this,'q1','7文節','5文節')">7文節</button>
+        </div>
+        <div id="fb1" class="fb"></div>
+        <div id="ks1" class="kaisetsu"><div class="al">【答え】5文節</div><p>生涯を／貫く／一つの／資質と／なるだろう。</p></div>
+      </div></div>
+
+      <div class="mondai-box"><div class="mondai-head">問２　文節の関係<span class="pref-tag">千葉県改題</span></div><div class="mondai-body">
+        <div class="q-sentence">あるとき、<u>①歩いて</u><u>②いると</u>、にわかに黒い雲がわいた。</div>
+        <p style="font-size:14px;margin-bottom:8px;">「歩いて」と「いると」の関係は何か。</p>
+        <div class="choices" id="q2-ch">
+          <button class="c-btn" onclick="cc(this,'q2','主語・述語の関係','補助の関係')">主語・述語の関係</button>
+          <button class="c-btn" onclick="cc(this,'q2','連用修飾の関係','補助の関係')">連用修飾の関係</button>
+          <button class="c-btn" onclick="cc(this,'q2','並立の関係','補助の関係')">並立の関係</button>
+          <button class="c-btn" onclick="cc(this,'q2','補助の関係','補助の関係')">補助の関係</button>
+        </div>
+        <div id="fb2" class="fb"></div>
+        <div id="ks2" class="kaisetsu"><div class="al">【答え】補助の関係</div><p>「いる」は本来の「存在」の意味ではなく、「歩いている」という進行・状態を表す補助動詞。</p></div>
+      </div></div>
+
+      <div class="mondai-box"><div class="mondai-head">問３　活用の種類<span class="pref-tag">宮城県改題</span></div><div class="mondai-body">
+        <p style="font-size:14px;margin-bottom:8px;">「見る」と活用の種類が同じ動詞を含む文を選べ。</p>
+        <div class="choices" id="q3-ch">
+          <button class="c-btn" onclick="cc(this,'q3','ア 早く起きて散歩をする','ア 早く起きて散歩をする')">ア 早く起きて散歩をする</button>
+          <button class="c-btn" onclick="cc(this,'q3','イ 車に乗らないで歩く','ア 早く起きて散歩をする')">イ 車に乗らないで歩く</button>
+          <button class="c-btn" onclick="cc(this,'q3','ウ ボールを投げる','ア 早く起きて散歩をする')">ウ ボールを投げる</button>
+          <button class="c-btn" onclick="cc(this,'q3','エ 春が来れば桜が咲く','ア 早く起きて散歩をする')">エ 春が来れば桜が咲く</button>
+        </div>
+        <div id="fb3" class="fb"></div>
+        <div id="ks3" class="kaisetsu"><div class="al">【答え】ア（起きる＝上一段活用）</div><p>「見る」は上一段活用。ア「起きる」→ 起き<strong>イ</strong>ない → 上一段。イ「歩く」→ 五段、ウ「投げる」→ 下一段、エ「咲く」→ 五段。</p></div>
+      </div></div>
+
+      <div class="mondai-box"><div class="mondai-head">問４　活用形の識別<span class="pref-tag">兵庫県改題</span></div><div class="mondai-body">
+        <div class="q-sentence">空を<u>飛ぶ</u>物体を見た。</div>
+        <p style="font-size:14px;margin-bottom:8px;">「飛ぶ」の活用形と活用の種類を選べ。</p>
+        <div class="choices" id="q4-ch">
+          <button class="c-btn" onclick="cc(this,'q4','五段活用・連体形','五段活用・連体形')">五段活用・連体形</button>
+          <button class="c-btn" onclick="cc(this,'q4','五段活用・終止形','五段活用・連体形')">五段活用・終止形</button>
+          <button class="c-btn" onclick="cc(this,'q4','下一段活用・連体形','五段活用・連体形')">下一段活用・連体形</button>
+          <button class="c-btn" onclick="cc(this,'q4','五段活用・連用形','五段活用・連体形')">五段活用・連用形</button>
+        </div>
+        <div id="fb4" class="fb"></div>
+        <div id="ks4" class="kaisetsu"><div class="al">【答え】五段活用・連体形</div><p>「飛ぶ→飛ば<strong>ア</strong>ない」→ 五段活用。続く語が「物体（名詞・体言）」→ 連体形。</p></div>
+      </div></div>
+
+      <div class="mondai-box"><div class="mondai-head">問５　形容詞・形容動詞の識別<span class="pref-tag">高知県改題</span></div><div class="mondai-body">
+        <p style="font-size:14px;margin-bottom:8px;">「勝手に」と品詞が同じものを選べ（形容動詞の連用形）。</p>
+        <div class="choices" id="q5-ch">
+          <button class="c-btn" onclick="cc(this,'q5','ア なつかしく','ウ しだいに')">ア なつかしく</button>
+          <button class="c-btn" onclick="cc(this,'q5','イ 不思議な','ウ しだいに')">イ 不思議な</button>
+          <button class="c-btn" onclick="cc(this,'q5','ウ しだいに','ウ しだいに')">ウ しだいに</button>
+          <button class="c-btn" onclick="cc(this,'q5','エ なるのだった','ウ しだいに')">エ なるのだった</button>
+        </div>
+        <div id="fb5" class="fb"></div>
+        <div id="ks5" class="kaisetsu"><div class="al">【答え】ウ（しだいに＝形容動詞の連用形）</div><p>「勝手に」「しだいに」はどちらも形容動詞（勝手だ・しだいだ）の連用形「に」。</p></div>
+      </div></div>
+
+      <div class="mondai-box"><div class="mondai-head">問６　可能動詞とラ抜き<span class="pref-tag">秋田県改題</span></div><div class="mondai-body">
+        <p style="font-size:14px;margin-bottom:8px;">「引く」を可能動詞にかえたものはどれか。</p>
+        <div class="choices" id="q6-ch">
+          <button class="c-btn" onclick="cc(this,'q6','引ける','引ける')">引ける</button>
+          <button class="c-btn" onclick="cc(this,'q6','引かれる','引ける')">引かれる</button>
+          <button class="c-btn" onclick="cc(this,'q6','引けられる','引ける')">引けられる</button>
+          <button class="c-btn" onclick="cc(this,'q6','引きれる','引ける')">引きれる</button>
+        </div>
+        <div id="fb6" class="fb"></div>
+        <div id="ks6" class="kaisetsu"><div class="al">【答え】引ける</div><p>「引く」は五段活用 → 可能動詞「引ける」が作れる（下一段活用）。</p></div>
+      </div></div>
+
+      <div class="mondai-box"><div class="mondai-head">問７　「れる・られる」の識別</div><div class="mondai-body">
+        <p style="font-size:14px;margin-bottom:8px;">「峠は楽に越えられる」の「られる」の意味は何か。</p>
+        <div class="choices" id="q7-ch">
+          <button class="c-btn" onclick="cc(this,'q7','受身','可能')">受身</button>
+          <button class="c-btn" onclick="cc(this,'q7','可能','可能')">可能</button>
+          <button class="c-btn" onclick="cc(this,'q7','自発','可能')">自発</button>
+          <button class="c-btn" onclick="cc(this,'q7','尊敬','可能')">尊敬</button>
+        </div>
+        <div id="fb7" class="fb"></div>
+        <div id="ks7" class="kaisetsu"><div class="al">【答え】可能</div><p>「楽に越えることができる」→ 可能の意味。</p></div>
+      </div></div>
+
+      <div class="mondai-box"><div class="mondai-head">問８　「ない」の識別<span class="pref-tag">愛知県改題</span></div><div class="mondai-body">
+        <p style="font-size:14px;margin-bottom:8px;">「不易の本を発見することに努めなければならない」の「ない」の品詞は何か。</p>
+        <div class="choices" id="q8-ch">
+          <button class="c-btn" onclick="cc(this,'q8','助動詞','助動詞')">助動詞</button>
+          <button class="c-btn" onclick="cc(this,'q8','形容詞','助動詞')">形容詞</button>
+          <button class="c-btn" onclick="cc(this,'q8','形容動詞','助動詞')">形容動詞</button>
+          <button class="c-btn" onclick="cc(this,'q8','副詞','助動詞')">副詞</button>
+        </div>
+        <div id="fb8" class="fb"></div>
+        <div id="ks8" class="kaisetsu"><div class="al">【答え】助動詞</div><p>「なければ（なら）ない」→「ならない」の直前は動詞「なら」→ 助動詞の「ない」。</p></div>
+      </div></div>
+
+      <div class="mondai-box"><div class="mondai-head">問９　「ようだ」の識別</div><div class="mondai-body">
+        <p style="font-size:14px;margin-bottom:8px;">「まるで夢でも見ているようだ」の「ようだ」の意味は何か。</p>
+        <div class="choices" id="q9-ch">
+          <button class="c-btn" onclick="cc(this,'q9','推定','たとえ')">推定</button>
+          <button class="c-btn" onclick="cc(this,'q9','例示','たとえ')">例示</button>
+          <button class="c-btn" onclick="cc(this,'q9','たとえ','たとえ')">たとえ</button>
+          <button class="c-btn" onclick="cc(this,'q9','目標','たとえ')">目標</button>
+        </div>
+        <div id="fb9" class="fb"></div>
+        <div id="ks9" class="kaisetsu"><div class="al">【答え】たとえ（比喩）</div><p>「まるで〜ようだ」→ たとえ（比喩）。</p></div>
+      </div></div>
+
+      <div class="mondai-box"><div class="mondai-head">問１０　「の」の識別<span class="pref-tag">鳥取県改題</span></div><div class="mondai-body">
+        <p style="font-size:14px;margin-bottom:8px;">「柿の実の<u>熟するのを</u>待ちかねた」の「の」の用法は何か。</p>
+        <div class="choices" id="q10-ch">
+          <button class="c-btn" onclick="cc(this,'q10','連体修飾','体言の代用')">連体修飾</button>
+          <button class="c-btn" onclick="cc(this,'q10','主格（が）','体言の代用')">主格（が）</button>
+          <button class="c-btn" onclick="cc(this,'q10','体言の代用','体言の代用')">体言の代用</button>
+          <button class="c-btn" onclick="cc(this,'q10','終助詞的','体言の代用')">終助詞的</button>
+        </div>
+        <div id="fb10" class="fb"></div>
+        <div id="ks10" class="kaisetsu"><div class="al">【答え】体言の代用</div><p>「熟するの（＝こと・もの）を待つ」→ 体言（名詞）の代わりに使われる「の」。</p></div>
+      </div></div>
+
+      <div id="score-board" class="score-board">
+        <div style="font-size:32px;">🏆</div>
+        <div class="score-num" id="score-num">0 / 10</div>
+        <div id="score-msg" style="font-size:15px;margin-top:4px;">総合テスト完了！</div>
+        <button class="btn btn-reset" style="margin-top:14px;" onclick="resetAll()">もう一度チャレンジ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;margin-top:10px;">
+  <button class="review-btn" id="review-btn" onclick="toggleReview()">☆ 復習リストに追加</button>
+</div>
+<div class="footer-nav">
+  <a href="kokubunpo11.html">◀ ⑪ 助詞</a>
+  <a href="index.html">📋 目次</a>
+  <a href="index.html">📋 目次</a>
+</div>
+</div>
+<script>
+
+let timerRunning=false,timerStart=null,timerInterval=null;
+const timerEl=document.getElementById('timer');
+function startTimer(){if(timerRunning)return;timerRunning=true;timerStart=Date.now();timerInterval=setInterval(()=>{let e=Date.now()-timerStart,ms=Math.floor((e%1000)/100),s=Math.floor(e/1000)%60,m=Math.floor(e/60000);timerEl.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+ms;},100);}
+function rv(el,ans){if(el.classList.contains('revealed'))return;el.classList.add('revealed','pop');el.textContent=ans;}
+const scores={};let TOTAL=8;const done=new Set();
+function updateProgress(){let p=Math.round(done.size/TOTAL*100);document.getElementById('progress-bar').style.width=p+'%';document.getElementById('progress-label').textContent=done.size+' / '+TOTAL+' 問完了';}
+function showScore(){let c=Object.values(scores).filter(v=>v).length;document.getElementById('score-num').textContent=c+' / '+TOTAL;document.getElementById('score-msg').textContent=c>=Math.floor(TOTAL*0.875)?'🏆 すばらしい！':c>=Math.floor(TOTAL*0.625)?'😊 よくできました！':'📖 解説を復習しよう！';if(timerInterval)clearInterval(timerInterval);document.getElementById('score-board').classList.add('show');document.getElementById('score-board').scrollIntoView({behavior:'smooth',block:'center'});}
+function cc(btn,key,sel,correct){let n=key.replace('q','');let ch=document.getElementById(key+'-ch');ch.querySelectorAll('.c-btn').forEach(b=>b.disabled=true);let ok=(sel===correct);btn.classList.add(ok?'ok':'ng');if(!ok)ch.querySelectorAll('.c-btn').forEach(b=>{if(b.textContent.trim()===correct)b.classList.add('ok');});let fb=document.getElementById('fb'+n);let ks=document.getElementById('ks'+n);if(fb){fb.className='fb show '+(ok?'ok':'ng');fb.textContent=ok?'✔ 正解！':'✗ 不正解。答えは「'+correct+'」です。';}if(ks)ks.classList.add('show');scores[key]=ok;if(!done.has(key)){done.add(key);updateProgress();if(done.size>=TOTAL)showScore();}}
+function startChallenge(){document.getElementById('challenge-overlay').style.display='none';document.getElementById('exercises').style.display='block';startTimer();}
+function resetAll(){Object.keys(scores).forEach(k=>delete scores[k]);done.clear();updateProgress();document.getElementById('score-board').classList.remove('show');for(let i=1;i<=TOTAL;i++){let ch=document.getElementById('q'+i+'-ch');if(ch)ch.querySelectorAll('.c-btn').forEach(b=>{b.disabled=false;b.classList.remove('ok','ng');});let fb=document.getElementById('fb'+i);let ks=document.getElementById('ks'+i);if(fb)fb.className='fb';if(ks)ks.classList.remove('show');}timerRunning=false;timerEl.textContent='00:00.0';if(timerInterval)clearInterval(timerInterval);document.getElementById('challenge-overlay').style.display='block';document.getElementById('exercises').style.display='none';}
+
+TOTAL=10;
+
+function toggleReview(){let btn=document.getElementById('review-btn');if(btn.classList.contains('added')){btn.classList.remove('added');btn.textContent='☆ 復習リストに追加';try{localStorage.removeItem('review_kokubunpo12');}catch(e){}}else{btn.classList.add('added');btn.textContent='★ 復習リストに登録済み';try{localStorage.setItem('review_kokubunpo12','1');}catch(e){}}}
+try{if(localStorage.getItem('review_kokubunpo12')){let b=document.getElementById('review-btn');b.classList.add('added');b.textContent='★ 復習リストに登録済み';}}catch(e){}
+
+</script>
+</body>
+</html>

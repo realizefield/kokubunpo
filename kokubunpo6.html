@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国文法：⑥ 動詞の活用②（カ変・サ変・音便・可能）</title>
+<style>
+:root{--main:#1a5276;--accent:#e74c3c;--accent2:#f39c12;--green:#1e8449;--bg:#fafafa;--card:#fff;--border:#d5d8dc;--text:#2c3e50;--light:#eaf0fb;--hint:#fef9e7;--correct:#d5f5e3;--wrong:#fadbd8;--radius:8px;--shadow:0 2px 8px rgba(0,0,0,.10);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Hiragino Kaku Gothic ProN","Meiryo",sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.75;}
+.top-nav{background:var(--main);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;font-size:13px;flex-wrap:wrap;gap:6px;}
+.top-nav a{color:#cde;text-decoration:none;}.top-nav a:hover{text-decoration:underline;}
+.nav-links{display:flex;gap:10px;align-items:center;}
+.timer-box{background:rgba(255,255,255,.15);border-radius:4px;padding:3px 10px;font-size:13px;font-variant-numeric:tabular-nums;}
+.container{max-width:820px;margin:0 auto;padding:18px 14px 50px;}
+h1.page-title{font-size:20px;color:var(--main);border-left:5px solid var(--main);padding:4px 12px;margin-bottom:18px;}
+.section{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:22px;overflow:hidden;}
+.section-head{background:var(--main);color:#fff;font-size:14px;font-weight:bold;padding:8px 14px;display:flex;align-items:center;gap:8px;}
+.sec-num{background:rgba(255,255,255,.25);border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.section-body{padding:16px;}
+.important-box{background:#fdf2e9;border:2px solid var(--accent2);border-radius:var(--radius);padding:12px 16px;margin:10px 0;}
+.important-box .label{font-weight:bold;color:var(--accent2);font-size:13px;margin-bottom:4px;}
+.point-box{background:var(--light);border-left:4px solid var(--main);border-radius:0 var(--radius) var(--radius) 0;padding:10px 14px;margin:10px 0;font-size:14px;}
+.point-box strong{color:var(--accent);}
+.miss-box{background:#fef9e7;border:2px solid #f1c40f;border-radius:var(--radius);padding:12px 16px;margin:10px 0;}
+.miss-box .label{font-weight:bold;color:#b7950b;font-size:14px;margin-bottom:6px;}
+.katsuyo-wrap{overflow-x:auto;margin:10px 0;}
+table.kt{border-collapse:collapse;font-size:14px;min-width:340px;width:100%;}
+table.kt th{background:var(--main);color:#fff;padding:7px 10px;border:1px solid #888;text-align:center;white-space:nowrap;}
+table.kt td{padding:6px 10px;border:1px solid #ccc;text-align:center;vertical-align:middle;}
+table.kt tr:nth-child(even) td{background:#f4f6f7;}
+table.kt td.form{font-weight:bold;color:var(--main);background:#eaf0fb;}
+table.kt td.connect{font-size:12px;color:#666;background:#f9f9f9;text-align:left;}
+.blank-cell{display:inline-block;min-width:44px;border-bottom:2px solid var(--main);background:#eaf0fb;border-radius:3px;padding:1px 4px;cursor:pointer;text-align:center;font-weight:bold;color:var(--main);user-select:none;transition:background .2s;}
+.blank-cell:hover{background:#d0e8f8;}
+.blank-cell.revealed{background:var(--correct);color:var(--green);border-color:var(--green);}
+.mondai-box{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:18px;overflow:hidden;}
+.mondai-head{background:#e8f6f3;padding:8px 14px;font-size:14px;font-weight:bold;color:#1a5276;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.pref-tag{font-size:11px;font-weight:normal;color:#fff;background:#7f8c8d;border-radius:8px;padding:1px 8px;}
+.mondai-body{padding:13px 14px;}
+.q-sentence{font-size:16px;line-height:2.2;background:#f4f6f7;padding:10px 14px;border-radius:6px;margin-bottom:10px;letter-spacing:.05em;}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.c-btn{background:#eaf0fb;border:2px solid var(--main);border-radius:20px;padding:6px 18px;font-size:14px;cursor:pointer;font-family:inherit;transition:all .2s;color:var(--main);font-weight:bold;}
+.c-btn:hover{background:var(--main);color:#fff;}
+.c-btn.ok{background:var(--correct);border-color:var(--green);color:var(--green);}
+.c-btn.ng{background:var(--wrong);border-color:var(--accent);color:var(--accent);}
+.c-btn:disabled{opacity:.6;cursor:not-allowed;}
+.fb{margin-top:10px;padding:8px 14px;border-radius:var(--radius);font-size:14px;display:none;}
+.fb.show{display:block;}.fb.ok{background:var(--correct);color:var(--green);}.fb.ng{background:var(--wrong);color:var(--accent);}
+.kaisetsu{background:#f9f9f9;border-top:2px dashed var(--accent2);padding:12px 14px;font-size:14px;display:none;}
+.kaisetsu.show{display:block;}
+.kaisetsu .al{font-weight:bold;color:var(--main);margin-bottom:4px;}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+.btn{padding:10px 26px;border-radius:6px;border:none;font-size:15px;font-family:inherit;font-weight:bold;cursor:pointer;transition:all .18s;}
+.btn-start{background:#e8820c;color:#fff;}.btn-start:hover{background:#c96e08;}
+.btn-check{background:#3aaa35;color:#fff;}.btn-check:hover{background:#2d8a29;}
+.btn-reset{background:#8e9eab;color:#fff;}.btn-reset:hover{background:#738290;}
+.btn-hint{background:var(--hint);color:#7d6608;border:1px solid var(--accent2);border-radius:6px;}.btn-hint:hover{background:#fdebd0;}
+.challenge-overlay{background:rgba(250,250,250,.97);border:2px dashed var(--border);border-radius:var(--radius);text-align:center;padding:24px;margin-top:6px;}
+.challenge-overlay p{color:#888;margin-bottom:14px;}
+.score-board{background:var(--main);color:#fff;border-radius:var(--radius);padding:20px;text-align:center;margin-top:20px;display:none;}
+.score-board.show{display:block;}
+.score-num{font-size:40px;font-weight:bold;}
+.review-btn{background:#fff;border:2px solid var(--accent2);color:var(--accent2);border-radius:24px;padding:8px 20px;font-size:14px;font-weight:bold;cursor:pointer;font-family:inherit;margin-top:10px;transition:all .2s;}
+.review-btn:hover{background:var(--accent2);color:#fff;}.review-btn.added{background:var(--accent2);color:#fff;}
+.footer-nav{background:#eaf0fb;border-top:1px solid var(--border);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:30px;}
+.footer-nav a{color:var(--main);text-decoration:none;font-size:14px;font-weight:bold;padding:6px 14px;border:2px solid var(--main);border-radius:20px;transition:all .2s;}
+.footer-nav a:hover{background:var(--main);color:#fff;}
+.progress-wrap{background:#e0e0e0;border-radius:8px;height:10px;margin:12px 0 4px;}
+.progress-bar{background:var(--main);border-radius:8px;height:10px;width:0%;transition:width .5s;}
+.progress-label{font-size:12px;color:#888;text-align:right;}
+.badge{display:inline-block;font-size:12px;font-weight:bold;border-radius:10px;padding:2px 10px;color:#fff;vertical-align:middle;}
+.badge-blue{background:var(--main);}.badge-green{background:#117a65;}.badge-purple{background:#6c3483;}.badge-red{background:#922b21;}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+.pop{animation:pop .3s ease;}
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <div class="nav-links">
+    <a href="kokubunpo5.html">◀ ⑤ 動詞の活用①</a>
+    <a href="index.html">📋 目次</a>
+    <a href="kokubunpo7.html">⑦ 形容詞・形容動詞 ▶</a>
+  </div>
+  <div class="timer-box">TIME: <span id="timer">00:00.0</span></div>
+</nav>
+<div class="container">
+<h1 class="page-title">📝 国文法　⑥　動詞の活用②（カ変・サ変・音便・可能）</h1>
+
+<div class="section">
+  <div class="section-head"><span class="sec-num">1</span> カ行変格活用・サ行変格活用</div>
+  <div class="section-body">
+    <div class="important-box">
+      <div class="label">【重要】カ変・サ変は丸暗記！</div>
+      <p style="font-size:14px;line-height:2;">
+        <strong>カ行変格活用（カ変）</strong>…「<strong>来る</strong>」一語だけ<br>
+        <strong>サ行変格活用（サ変）</strong>…「<strong>する</strong>」と「〜する（複合動詞）」
+      </p>
+    </div>
+    <div class="katsuyo-wrap">
+      <table class="kt">
+        <tr><th>活用形</th><th>続く言葉</th><th>来る（カ変）</th><th>する（サ変）</th></tr>
+        <tr><td class="form">未然形</td><td class="connect">ない・よう・う</td>
+          <td><span class="blank-cell" onclick="rv(this,'こ')">　</span></td>
+          <td><span class="blank-cell" onclick="rv(this,'せ・し・さ')">　　</span></td></tr>
+        <tr><td class="form">連用形</td><td class="connect">ます・て・た</td>
+          <td><span class="blank-cell" onclick="rv(this,'き')">　</span></td>
+          <td><span class="blank-cell" onclick="rv(this,'し')">　</span></td></tr>
+        <tr><td class="form">終止形</td><td class="connect">言い切り</td><td>くる</td><td>する</td></tr>
+        <tr><td class="form">連体形</td><td class="connect">とき・こと</td><td>くる</td><td>する</td></tr>
+        <tr><td class="form">仮定形</td><td class="connect">ば</td>
+          <td><span class="blank-cell" onclick="rv(this,'くれ')">　</span></td>
+          <td><span class="blank-cell" onclick="rv(this,'すれ')">　</span></td></tr>
+        <tr><td class="form">命令形</td><td class="connect">！</td>
+          <td><span class="blank-cell" onclick="rv(this,'こい')">　</span></td>
+          <td><span class="blank-cell" onclick="rv(this,'しろ')">　</span></td></tr>
+      </table>
+    </div>
+    <div class="point-box">
+      サ変の複合動詞例：勉強<strong>する</strong>・努力<strong>する</strong>・安心<strong>する</strong>・キック<strong>する</strong>　→ すべてサ行変格活用
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-head"><span class="sec-num">2</span> 音便（おんびん）</div>
+  <div class="section-body">
+    <div class="important-box">
+      <div class="label">【重要】五段活用動詞の連用形＋「て・た・で・だ」で起こる変化</div>
+      <p style="font-size:14px;line-height:2.2;">
+        ①「〜ん」になる → <strong>撥音便（はつおんびん）</strong>　例）飛ん<strong>で</strong>・死ん<strong>だ</strong><br>
+        ②「〜い」になる → <strong>イ音便</strong>　例）書い<strong>た</strong>・注い<strong>だ</strong><br>
+        ③「〜っ」になる → <strong>促音便（そくおんびん）</strong>　例）切っ<strong>た</strong>・立っ<strong>た</strong>
+      </p>
+    </div>
+    <div class="katsuyo-wrap">
+      <table class="kt">
+        <tr><th>動詞</th><th>+て（音便形）</th><th>音便の種類</th></tr>
+        <tr><td>読む</td><td>読ん<strong>で</strong></td><td>撥音便</td></tr>
+        <tr><td>書く</td><td>書い<strong>て</strong></td><td>イ音便</td></tr>
+        <tr><td>切る</td><td>切っ<strong>て</strong></td><td>促音便</td></tr>
+        <tr><td>走る</td><td>走っ<strong>て</strong></td><td>促音便</td></tr>
+        <tr><td>飛ぶ</td><td>飛ん<strong>で</strong></td><td>撥音便</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-head"><span class="sec-num">3</span> 可能動詞とラ抜きの言葉</div>
+  <div class="section-body">
+    <div class="important-box">
+      <div class="label">【重要】可能動詞のルール</div>
+      <p style="font-size:14px;line-height:2.2;">
+        ● 可能動詞（「〜できる」の意味）は<strong>五段活用動詞</strong>にしかできない<br>
+        ● 可能動詞の活用の種類は必ず<strong>下一段活用</strong><br>
+        　　例）書く→<strong>書ける</strong>・読む→<strong>読める</strong>・走る→<strong>走れる</strong>
+      </p>
+    </div>
+    <div class="miss-box">
+      <div class="label">⚠ ラ抜きの言葉に注意！</div>
+      <p style="font-size:14px;line-height:2;">
+        × 見<strong>れ</strong>る → ○ 見<strong>られ</strong>る（見る＝上一段 → 「られる」を使う）<br>
+        × 食べ<strong>れ</strong>る → ○ 食べ<strong>られ</strong>る（食べる＝下一段 → 「られる」を使う）<br>
+        ○ 走<strong>れ</strong>る（走る＝五段 → 可能動詞OKなのでこれは正しい）
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-head"><span class="sec-num">4</span> 練習問題</div>
+  <div class="section-body">
+    <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+    <div class="progress-label"><span id="progress-label">0 / 8 問完了</span></div>
+    <div id="challenge-overlay" class="challenge-overlay">
+      <p>「チャレンジ開始」をクリックして練習を始めましょう。</p>
+      <button class="btn btn-start" onclick="startChallenge()">チャレンジ開始！</button>
+    </div>
+    <div id="exercises" style="display:none;">
+
+      <div class="mondai-box"><div class="mondai-head">問１　カ変・サ変の動詞</div><div class="mondai-body">
+        <p style="font-size:14px;margin-bottom:8px;">カ行変格活用の動詞は何語か。</p>
+        <div class="choices" id="q1-ch">
+          <button class="c-btn" onclick="cc(this,'q1','1語（来る）','1語（来る）')">1語（来る）</button>
+          <button class="c-btn" onclick="cc(this,'q1','2語','1語（来る）')">2語</button>
+          <button class="c-btn" onclick="cc(this,'q1','3語','1語（来る）')">3語</button>
+          <button class="c-btn" onclick="cc(this,'q1','多数','1語（来る）')">多数</button>
+        </div>
+        <div id="fb1" class="fb"></div>
+        <div id="ks1" class="kaisetsu"><div class="al">【答え】1語（来る）</div><p>カ変は「来る」一語のみ。サ変は「する」と複合動詞（勉強する等）。</p></div>
+      </div></div>
+
+      <div class="mondai-box"><div class="mondai-head">問２　カ変の活用形</div><div class="mondai-body">
+        <p style="font-size:14px;margin-bottom:8px;">「来る」の未然形は何か。</p>
+        <div class="choices" id="q2-ch">
+          <button class="c-btn" onclick="cc(this,'q2','き','こ')">き</button>
+          <button class="c-btn" onclick="cc(this,'q2','こ','こ')">こ</button>
+          <button class="c-btn" onclick="cc(this,'q2','くる','こ')">くる</button>
+          <button class="c-btn" onclick="cc(this,'q2','くれ','こ')">くれ</button>
+        </div>
+        <div id="fb2" class="fb"></div>
+        <div id="ks2" class="kaisetsu"><div class="al">【答え】こ</div><p>「来る」の活用：こ・き・くる・くる・くれ・こい（ミレシレカメ順）</p></div>
+      </div></div>
+
+      <div class="mondai-box"><div class="mondai-head">問３　サ変の活用形</div><div class="mondai-body">
+        <p style="font-size:14px;margin-bottom:8px;">「出発しよう」の「し」の活用形は何か。</p>
+        <div class="choices" id="q3-ch">
+          <button class="c-btn" onclick="cc(this,'q3','未然形','未然形')">未然形</button>
+          <button class="c-btn" onclick="cc(this,'q3','連用形','未然形')">連用形</button>
+          <button class="c-btn" onclick="cc(this,'q3','終止形','未然形')">終止形</button>
+          <button class="c-btn" onclick="cc(this,'q3','命令形','未然形')">命令形</button>
+        </div>
+        <div id="fb3" class="fb"></div>
+        <div id="ks3" class="kaisetsu"><div class="al">【答え】未然形</div><p>「よう」につながるのは未然形。「出発する」のサ変未然形は「し（さ・せ）」。</p></div>
+      </div></div>
+
+      <div class="mondai-box"><div class="mondai-head">問４　音便の種類</div><div class="mondai-body">
+        <p style="font-size:14px;margin-bottom:8px;">「飛んで」の音便の種類は何か。</p>
+        <div class="choices" id="q4-ch">
+          <button class="c-btn" onclick="cc(this,'q4','イ音便','撥音便')">イ音便</button>
+          <button class="c-btn" onclick="cc(this,'q4','撥音便','撥音便')">撥音便</button>
+          <button class="c-btn" onclick="cc(this,'q4','促音便','撥音便')">促音便</button>
+          <button class="c-btn" onclick="cc(this,'q4','ウ音便','撥音便')">ウ音便</button>
+        </div>
+        <div id="fb4" class="fb"></div>
+        <div id="ks4" class="kaisetsu"><div class="al">【答え】撥音便</div><p>「飛ぶ」→「飛んで」のように「〜ん」になるのが撥音便。</p></div>
+      </div></div>
+
+      <div class="mondai-box"><div class="mondai-head">問５　音便の種類②</div><div class="mondai-body">
+        <p style="font-size:14px;margin-bottom:8px;">「書いた」の音便の種類は何か。</p>
+        <div class="choices" id="q5-ch">
+          <button class="c-btn" onclick="cc(this,'q5','イ音便','イ音便')">イ音便</button>
+          <button class="c-btn" onclick="cc(this,'q5','撥音便','イ音便')">撥音便</button>
+          <button class="c-btn" onclick="cc(this,'q5','促音便','イ音便')">促音便</button>
+          <button class="c-btn" onclick="cc(this,'q5','ウ音便','イ音便')">ウ音便</button>
+        </div>
+        <div id="fb5" class="fb"></div>
+        <div id="ks5" class="kaisetsu"><div class="al">【答え】イ音便</div><p>「書く」→「書いた」のように「〜い」になるのがイ音便。</p></div>
+      </div></div>
+
+      <div class="mondai-box"><div class="mondai-head">問６　可能動詞の活用の種類</div><div class="mondai-body">
+        <p style="font-size:14px;margin-bottom:8px;">「読める」の活用の種類は何か。</p>
+        <div class="choices" id="q6-ch">
+          <button class="c-btn" onclick="cc(this,'q6','五段活用','下一段活用')">五段活用</button>
+          <button class="c-btn" onclick="cc(this,'q6','上一段活用','下一段活用')">上一段活用</button>
+          <button class="c-btn" onclick="cc(this,'q6','下一段活用','下一段活用')">下一段活用</button>
+          <button class="c-btn" onclick="cc(this,'q6','サ行変格活用','下一段活用')">サ行変格活用</button>
+        </div>
+        <div id="fb6" class="fb"></div>
+        <div id="ks6" class="kaisetsu"><div class="al">【答え】下一段活用</div><p>可能動詞はすべて下一段活用になります。「読め<strong>エ</strong>ない」→ 下一段。</p></div>
+      </div></div>
+
+      <div class="mondai-box"><div class="mondai-head">問７　ラ抜きの言葉<span class="pref-tag">茨城県改題</span></div><div class="mondai-body">
+        <p style="font-size:14px;margin-bottom:8px;">「引く」を可能動詞に変えたものとして正しいものはどれか。</p>
+        <div class="choices" id="q7-ch">
+          <button class="c-btn" onclick="cc(this,'q7','引ける','引ける')">引ける</button>
+          <button class="c-btn" onclick="cc(this,'q7','引かれる','引ける')">引かれる</button>
+          <button class="c-btn" onclick="cc(this,'q7','引けられる','引ける')">引けられる</button>
+          <button class="c-btn" onclick="cc(this,'q7','引きれる','引ける')">引きれる</button>
+        </div>
+        <div id="fb7" class="fb"></div>
+        <div id="ks7" class="kaisetsu"><div class="al">【答え】引ける</div><p>「引く」は五段活用 → 可能動詞は「引ける」。</p></div>
+      </div></div>
+
+      <div class="mondai-box"><div class="mondai-head">問８　ラ抜きの言葉の訂正</div><div class="mondai-body">
+        <p style="font-size:14px;margin-bottom:8px;">「テレビを<u>見れる</u>」は文法上誤りです。正しい形はどれか。</p>
+        <div class="choices" id="q8-ch">
+          <button class="c-btn" onclick="cc(this,'q8','見られる','見られる')">見られる</button>
+          <button class="c-btn" onclick="cc(this,'q8','見れられる','見られる')">見れられる</button>
+          <button class="c-btn" onclick="cc(this,'q8','見える','見られる')">見える</button>
+          <button class="c-btn" onclick="cc(this,'q8','見ることができれる','見られる')">見ることができれる</button>
+        </div>
+        <div id="fb8" class="fb"></div>
+        <div id="ks8" class="kaisetsu"><div class="al">【答え】見られる</div><p>「見る」は上一段活用（五段ではない）→ 可能動詞は作れない → 「られる」を使う。</p></div>
+      </div></div>
+
+      <div id="score-board" class="score-board">
+        <div style="font-size:32px;">🎉</div>
+        <div class="score-num" id="score-num">0 / 8</div>
+        <div id="score-msg" style="font-size:15px;margin-top:4px;">問正解</div>
+        <button class="btn btn-reset" style="margin-top:14px;" onclick="resetAll()">もう一度チャレンジ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;margin-top:10px;">
+  <button class="review-btn" id="review-btn" onclick="toggleReview()">☆ 復習リストに追加</button>
+</div>
+<div class="footer-nav">
+  <a href="kokubunpo5.html">◀ ⑤ 動詞の活用①</a>
+  <a href="index.html">📋 目次</a>
+  <a href="kokubunpo7.html">⑦ 形容詞・形容動詞 ▶</a>
+</div>
+</div>
+<script>
+
+let timerRunning=false,timerStart=null,timerInterval=null;
+const timerEl=document.getElementById('timer');
+function startTimer(){if(timerRunning)return;timerRunning=true;timerStart=Date.now();timerInterval=setInterval(()=>{let e=Date.now()-timerStart,ms=Math.floor((e%1000)/100),s=Math.floor(e/1000)%60,m=Math.floor(e/60000);timerEl.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+ms;},100);}
+function rv(el,ans){if(el.classList.contains('revealed'))return;el.classList.add('revealed','pop');el.textContent=ans;}
+const scores={};let TOTAL=8;const done=new Set();
+function updateProgress(){let p=Math.round(done.size/TOTAL*100);document.getElementById('progress-bar').style.width=p+'%';document.getElementById('progress-label').textContent=done.size+' / '+TOTAL+' 問完了';}
+function showScore(){let c=Object.values(scores).filter(v=>v).length;document.getElementById('score-num').textContent=c+' / '+TOTAL;document.getElementById('score-msg').textContent=c>=Math.floor(TOTAL*0.875)?'🏆 すばらしい！':c>=Math.floor(TOTAL*0.625)?'😊 よくできました！':'📖 解説を復習しよう！';if(timerInterval)clearInterval(timerInterval);document.getElementById('score-board').classList.add('show');document.getElementById('score-board').scrollIntoView({behavior:'smooth',block:'center'});}
+function cc(btn,key,sel,correct){let n=key.replace('q','');let ch=document.getElementById(key+'-ch');ch.querySelectorAll('.c-btn').forEach(b=>b.disabled=true);let ok=(sel===correct);btn.classList.add(ok?'ok':'ng');if(!ok)ch.querySelectorAll('.c-btn').forEach(b=>{if(b.textContent.trim()===correct)b.classList.add('ok');});let fb=document.getElementById('fb'+n);let ks=document.getElementById('ks'+n);if(fb){fb.className='fb show '+(ok?'ok':'ng');fb.textContent=ok?'✔ 正解！':'✗ 不正解。答えは「'+correct+'」です。';}if(ks)ks.classList.add('show');scores[key]=ok;if(!done.has(key)){done.add(key);updateProgress();if(done.size>=TOTAL)showScore();}}
+function startChallenge(){document.getElementById('challenge-overlay').style.display='none';document.getElementById('exercises').style.display='block';startTimer();}
+function resetAll(){Object.keys(scores).forEach(k=>delete scores[k]);done.clear();updateProgress();document.getElementById('score-board').classList.remove('show');for(let i=1;i<=TOTAL;i++){let ch=document.getElementById('q'+i+'-ch');if(ch)ch.querySelectorAll('.c-btn').forEach(b=>{b.disabled=false;b.classList.remove('ok','ng');});let fb=document.getElementById('fb'+i);let ks=document.getElementById('ks'+i);if(fb)fb.className='fb';if(ks)ks.classList.remove('show');}timerRunning=false;timerEl.textContent='00:00.0';if(timerInterval)clearInterval(timerInterval);document.getElementById('challenge-overlay').style.display='block';document.getElementById('exercises').style.display='none';}
+
+TOTAL=8;
+
+function toggleReview(){let btn=document.getElementById('review-btn');if(btn.classList.contains('added')){btn.classList.remove('added');btn.textContent='☆ 復習リストに追加';try{localStorage.removeItem('review_kokubunpo6');}catch(e){}}else{btn.classList.add('added');btn.textContent='★ 復習リストに登録済み';try{localStorage.setItem('review_kokubunpo6','1');}catch(e){}}}
+try{if(localStorage.getItem('review_kokubunpo6')){let b=document.getElementById('review-btn');b.classList.add('added');b.textContent='★ 復習リストに登録済み';}}catch(e){}
+
+</script>
+</body>
+</html>
